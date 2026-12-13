@@ -23,17 +23,11 @@ private fun Routing.projectRoute(
     websiteQueries: WebsiteQueries,
     locale: SiteLocale,
 ) {
-    removedProjects.forEach { slug ->
-        get("${locale.pathPrefix}/projects/$slug") {
-            call.respondRedirect("${locale.pathPrefix}/", permanent = true)
-        }
-    }
-
     get("${locale.pathPrefix}/projects/{slug}") {
         val slug = call.parameters["slug"]
 
         if (slug.isNullOrBlank()) {
-            call.respondText(websiteQueries.renderError("Missing project slug"), HtmlUtf8, HttpStatusCode.BadRequest)
+            call.respondText(websiteQueries.renderError("Missing project slug", locale), HtmlUtf8, HttpStatusCode.BadRequest)
             return@get
         }
 
@@ -41,11 +35,15 @@ private fun Routing.projectRoute(
             val html = websiteQueries.renderProject(slug, locale)
             call.respondText(html, HtmlUtf8)
         } catch (missing: NoSuchElementException) {
-            val errorHtml = websiteQueries.renderError("Project not found")
-            call.respondText(errorHtml, HtmlUtf8, HttpStatusCode.NotFound)
+            if (slug in removedProjects) {
+                call.respondRedirect("${locale.pathPrefix}/", permanent = true)
+            } else {
+                val errorHtml = websiteQueries.renderError("Project not found", locale)
+                call.respondText(errorHtml, HtmlUtf8, HttpStatusCode.NotFound)
+            }
         } catch (exception: Exception) {
             logger.error(exception) { "Failed to render project detail for $slug" }
-            val errorHtml = websiteQueries.renderError("Failed to load project: ${exception.message}")
+            val errorHtml = websiteQueries.renderError("Failed to load project: ${exception.message}", locale)
             call.respondText(errorHtml, HtmlUtf8, HttpStatusCode.InternalServerError)
         }
     }

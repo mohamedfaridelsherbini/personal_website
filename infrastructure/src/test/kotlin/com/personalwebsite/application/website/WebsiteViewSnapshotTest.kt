@@ -180,6 +180,14 @@ class WebsiteViewSnapshotTest {
         }
 
     @Test
+    fun errorPageLinksTheLegalPagesOfTheRequestLanguage() {
+        val english = websiteQueries.renderError("Project not found", SiteLocale.EN)
+        val german = websiteQueries.renderError("Project not found", SiteLocale.DE)
+        assertTrue("href=\"/imprint\"" in english && "href=\"/privacy\"" in english)
+        assertTrue("href=\"/impressum\"" in german && "href=\"/datenschutz\"" in german)
+    }
+
+    @Test
     fun bothCvFilesAreBundled() {
         listOf(SiteText.CV_EN_PATH, SiteText.CV_DE_PATH).forEach { path ->
             // The test runs in `infrastructure/`; the files ship with the `bootstrap` resources.

@@ -20,5 +20,8 @@ interface WebsiteQueries {
         locale: SiteLocale = SiteLocale.EN,
     ): String
 
-    fun renderError(message: String): String
+    fun renderError(
+        message: String,
+        locale: SiteLocale = SiteLocale.EN,
+    ): String
 }

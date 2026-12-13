@@ -28,7 +28,11 @@ object ProjectCardComponent {
             )}>${project.category.escapeHtml()}</span>",
         )
         builder.appendLine("$indent    <h3$lang>${project.name.escapeHtml()}</h3>")
-        if (meta.isNotEmpty()) builder.appendLine("$indent    <p class=\"more-project-meta\"$lang>${meta.escapeHtml()}</p>")
+        if (meta.isNotEmpty()) {
+            builder.appendLine(
+                "$indent    <p class=\"more-project-meta\"${text.langAttribute(project.roleLocale)}>${meta.escapeHtml()}</p>",
+            )
+        }
         builder.appendLine("$indent    <p class=\"more-project-desc\"$lang>${project.description.escapeHtml()}</p>")
         builder.appendLine("$indent    <ul class=\"more-project-tags\">")
         project.techStack.split(" • ").filter { it.isNotBlank() }.forEach { tech ->

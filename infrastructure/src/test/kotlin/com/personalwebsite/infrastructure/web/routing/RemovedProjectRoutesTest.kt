@@ -13,21 +13,26 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class RemovedProjectRoutesTest {
-    private val queries =
+    private val queries = queries()
+
+    private fun queries(existing: Set<String> = emptySet()) =
         object : WebsiteQueries {
             override suspend fun renderHome(locale: SiteLocale) = "home"
 
             override suspend fun renderProject(
                 slug: String,
                 locale: SiteLocale,
-            ) = "project"
+            ): String = if (slug in existing) "project" else throw NoSuchElementException(slug)
 
             override suspend fun renderLegal(
                 document: LegalDocument,
                 locale: SiteLocale,
             ) = "${document.key}-${locale.code}"
 
-            override fun renderError(message: String) = message
+            override fun renderError(
+                message: String,
+                locale: SiteLocale,
+            ) = message
         }
 
     @Test
@@ -45,6 +50,13 @@ class RemovedProjectRoutesTest {
                 assertEquals(HttpStatusCode.MovedPermanently, response.status, from)
                 assertEquals(to, response.headers[HttpHeaders.Location], from)
             }
+        }
+
+    @Test
+    fun aProjectAddedUnderARetiredAddressIsServed() =
+        testApplication {
+            application { routing { projectRoutes(queries(existing = setOf("little"))) } }
+            assertEquals("project", client.get("/projects/little").bodyAsText())
         }
 
     @Test

@@ -74,7 +74,7 @@ class WebsiteService(
             }
         } catch (e: Exception) {
             logger.error(e) { "Failed to load website data - ${e.message}" }
-            websiteView.renderError("Failed to load website data: ${e.message}")
+            websiteView.renderError("Failed to load website data: ${e.message}", locale)
         }
     }
 
@@ -162,7 +162,10 @@ class WebsiteService(
             websiteView.render(PageModel.Legal(document, page, metadata, viewModel))
         }
 
-    override fun renderError(message: String) = websiteView.renderError(message)
+    override fun renderError(
+        message: String,
+        locale: SiteLocale,
+    ) = websiteView.renderError(message, locale)
 
     private fun buildHomeMetadata(
         personalInfo: PersonalInfo,

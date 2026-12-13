@@ -47,6 +47,7 @@ class PersonalProjectRepositoryImpl(
                 diagram = diagram ?: project.diagram,
                 textLocale = if (description != null) locale else project.textLocale,
                 categoryLocale = if (category != null) locale else project.categoryLocale,
+                roleLocale = if (role != null) locale else project.roleLocale,
             )
     }
 

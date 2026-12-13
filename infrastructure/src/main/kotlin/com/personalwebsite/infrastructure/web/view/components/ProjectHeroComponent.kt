@@ -21,7 +21,7 @@ object ProjectHeroComponent {
                 builder.appendLine("                <span class=\"project-pill\">$it</span>")
             }
             project.role?.let {
-                builder.appendLine("                <span class=\"project-pill\"$lang>$it</span>")
+                builder.appendLine("                <span class=\"project-pill\"${text.langAttribute(project.roleLocale)}>$it</span>")
             }
             builder.appendLine("            </div>")
         }
