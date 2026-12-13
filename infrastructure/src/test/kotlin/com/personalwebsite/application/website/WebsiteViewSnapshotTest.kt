@@ -1,6 +1,7 @@
 package com.personalwebsite.application.website
 
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
 import com.personalwebsite.domain.entities.LegalDocument
@@ -159,6 +160,23 @@ class WebsiteViewSnapshotTest {
             assertTrue(untranslated.contains("<h1 class=\"project-title\" lang=\"en\">"), "English title should be marked")
             val translated = websiteQueries.renderProject("alabal", SiteLocale.DE)
             assertTrue(translated.contains("<h1 class=\"project-title\">"), "German title should inherit the page language")
+        }
+
+    @Test
+    fun structuredDataIsValidJson() =
+        runBlocking {
+            SiteLocale.entries.forEach { locale ->
+                listOf(
+                    websiteQueries.renderHome(locale) to "Person",
+                    websiteQueries.renderProject("check24-module-extraction", locale) to "CreativeWork",
+                ).forEach { (html, type) ->
+                    val json = html.substringAfter("<script type=\"application/ld+json\">").substringBefore("</script>")
+                    // getAdapter().fromJson is strict enough to reject stray backslashes, unlike JsonParser.
+                    val data = Gson().getAdapter(JsonObject::class.java).fromJson(json)
+                    assertEquals("https://schema.org", data["@context"].asString)
+                    assertEquals(type, data["@type"].asString)
+                }
+            }
         }
 
     @Test

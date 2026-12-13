@@ -232,22 +232,22 @@ class WebsiteService(
     ): String {
         return """
             {
-              \"@context\": \"https://schema.org\",
-              \"@type\": \"Person\",
-              \"name\": \"${personalInfo.name}\",
-              \"jobTitle\": \"${personalInfo.title}\",
-              \"description\": \"${description.replace("\"", "\\\\\"")}\",
-              \"email\": \"mailto:${personalInfo.email}\",
-              \"telephone\": \"${personalInfo.phone}\",
-              \"url\": \"$baseUrl\",
-              \"image\": \"$socialImageUrl\",
-              \"sameAs\": [
-                \"${personalInfo.linkedin}\",
-                \"${personalInfo.github}\"
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "name": ${personalInfo.name.toJsonString()},
+              "jobTitle": ${personalInfo.title.toJsonString()},
+              "description": ${description.toJsonString()},
+              "email": ${"mailto:${personalInfo.email}".toJsonString()},
+              "telephone": ${personalInfo.phone.toJsonString()},
+              "url": ${baseUrl.toJsonString()},
+              "image": ${socialImageUrl.toJsonString()},
+              "sameAs": [
+                ${personalInfo.linkedin.toJsonString()},
+                ${personalInfo.github.toJsonString()}
               ],
-              \"address\": {
-                \"@type\": \"PostalAddress\",
-                \"addressLocality\": \"${personalInfo.location}\"
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": ${personalInfo.location.toJsonString()}
               }
             }
             """.trimIndent()
@@ -260,19 +260,34 @@ class WebsiteService(
     ): String {
         return """
             {
-              \"@context\": \"https://schema.org\",
-              \"@type\": \"CreativeWork\",
-              \"name\": \"${project.name}\",
-              \"description\": \"${project.summary.replace("\"", "\\\\\"")}\",
-              \"url\": \"$canonicalUrl\",
-              \"author\": {
-                \"@type\": \"Person\",
-                \"name\": \"$authorName\"
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              "name": ${project.name.toJsonString()},
+              "description": ${project.summary.toJsonString()},
+              "url": ${canonicalUrl.toJsonString()},
+              "author": {
+                "@type": "Person",
+                "name": ${authorName.toJsonString()}
               },
-              \"genre\": \"${project.category}\",
-              \"headline\": \"${project.name}\",
-              \"dateModified\": \"${ContentDates.LAST_UPDATED}\"
+              "genre": ${project.category.toJsonString()},
+              "headline": ${project.name.toJsonString()},
+              "dateModified": ${ContentDates.LAST_UPDATED.toJsonString()}
             }
             """.trimIndent()
     }
+
+    /** A quoted JSON string. `<` is escaped so content cannot close the surrounding script element. */
+    private fun String.toJsonString(): String =
+        buildString {
+            append('"')
+            for (char in this@toJsonString) {
+                when {
+                    char == '"' -> append("\\\"")
+                    char == '\\' -> append("\\\\")
+                    char == '<' || char < ' ' -> append("\\u%04x".format(char.code))
+                    else -> append(char)
+                }
+            }
+            append('"')
+        }
 }
