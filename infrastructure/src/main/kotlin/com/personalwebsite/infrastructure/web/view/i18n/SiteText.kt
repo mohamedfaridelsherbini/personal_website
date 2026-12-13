@@ -21,6 +21,11 @@ data class SiteText(
     val heroOpenTo: String,
     val cvLabel: String,
     val cvShortLabel: String,
+    /** Link to the other language's CV, written in that language. */
+    val otherCvLabel: String,
+    val emailLabel: String,
+    val imprintLabel: String,
+    val privacyLabel: String,
     val emailMe: String,
     val proofLabel: String,
     val proof: List<Pair<String, String>>,
@@ -59,8 +64,15 @@ data class SiteText(
     /** Path of the home page in this language. */
     val homePath: String get() = if (locale == SiteLocale.EN) "/" else "${locale.pathPrefix}/"
 
-    /** The CV in this language. Each language version links only its own. */
+    /** The CV in this language, listed first. */
     val cvPath: String get() = if (locale == SiteLocale.EN) CV_EN_PATH else CV_DE_PATH
+
+    private val otherLocale: SiteLocale get() = if (locale == SiteLocale.EN) SiteLocale.DE else SiteLocale.EN
+
+    val otherCvPath: String get() = if (locale == SiteLocale.EN) CV_DE_PATH else CV_EN_PATH
+
+    /** ` hreflang="…" lang="…"` for the link to the other language's CV. */
+    val otherCvAttributes: String get() = " hreflang=\"${otherLocale.code}\" lang=\"${otherLocale.code}\""
 
     fun projectPath(slug: String): String = "${locale.pathPrefix}/projects/$slug"
 
@@ -91,6 +103,10 @@ data class SiteText(
                 heroOpenTo = "Open to Senior Software / Android / Mobile roles · Augsburg, Munich or remote (Germany)",
                 cvLabel = "Download CV",
                 cvShortLabel = "CV",
+                otherCvLabel = "Lebenslauf (DE)",
+                emailLabel = "Email",
+                imprintLabel = "Imprint",
+                privacyLabel = "Privacy",
                 emailMe = "Email me",
                 proofLabel = "Key facts",
                 proof =
@@ -153,6 +169,10 @@ data class SiteText(
                 heroOpenTo = "Offen für Positionen als Senior Software / Android / Mobile Engineer · Augsburg, München oder remote (Deutschland)",
                 cvLabel = "Lebenslauf herunterladen",
                 cvShortLabel = "Lebenslauf",
+                otherCvLabel = "CV (English)",
+                emailLabel = "E-Mail",
+                imprintLabel = "Impressum",
+                privacyLabel = "Datenschutz",
                 emailMe = "E-Mail schreiben",
                 proofLabel = "Eckdaten",
                 proof =

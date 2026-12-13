@@ -22,7 +22,11 @@ object ProjectCardComponent {
                 project.slug,
             ).escapeHtml()}\" data-category=\"${project.category.escapeHtml()}\">",
         )
-        builder.appendLine("$indent    <span class=\"more-project-category\"$lang>${project.category.escapeHtml()}</span>")
+        builder.appendLine(
+            "$indent    <span class=\"more-project-category\"${text.langAttribute(
+                project.categoryLocale,
+            )}>${project.category.escapeHtml()}</span>",
+        )
         builder.appendLine("$indent    <h3$lang>${project.name.escapeHtml()}</h3>")
         if (meta.isNotEmpty()) builder.appendLine("$indent    <p class=\"more-project-meta\"$lang>${meta.escapeHtml()}</p>")
         builder.appendLine("$indent    <p class=\"more-project-desc\"$lang>${project.description.escapeHtml()}</p>")

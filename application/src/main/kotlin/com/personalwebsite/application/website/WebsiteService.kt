@@ -5,11 +5,13 @@ import com.personalwebsite.application.website.model.PageModel
 import com.personalwebsite.application.website.model.WebsiteViewModel
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
+import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.domain.entities.PersonalProject
 import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
+import com.personalwebsite.domain.usecases.GetLegalPageUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
 import com.personalwebsite.domain.usecases.GetPersonalProjectsUseCase
 import com.personalwebsite.domain.usecases.GetSkillsUseCase
@@ -26,11 +28,13 @@ class WebsiteService(
     private val getPersonalProjectsUseCase: GetPersonalProjectsUseCase,
     private val getLanguagesUseCase: GetLanguagesUseCase,
     private val getEducationUseCase: GetEducationUseCase,
+    private val getLegalPageUseCase: GetLegalPageUseCase,
     private val websiteView: WebsiteView,
     private val renderCache: RenderCache,
 ) : WebsiteQueries {
     private val logger = KotlinLogging.logger {}
     private val baseUrl = "https://www.mohamedfaridelsherbini.com"
+    private val modifiedTime = "${ContentDates.LAST_UPDATED}T00:00:00+01:00"
 
     override suspend fun renderHome(locale: SiteLocale): String {
         val cacheKey = "GET:${locale.pathPrefix}/"
@@ -126,6 +130,38 @@ class WebsiteService(
         }
     }
 
+    override suspend fun renderLegal(
+        document: LegalDocument,
+        locale: SiteLocale,
+    ): String =
+        renderCache.getOrPut("GET:${document.path(locale)}") {
+            val personalInfo = getPersonalInfoUseCase(locale)
+            val page = getLegalPageUseCase(document, locale)
+            val viewModel =
+                WebsiteViewModel(
+                    personalInfo = personalInfo,
+                    skills = emptyList(),
+                    workExperience = emptyList(),
+                    personalProjects = emptyList(),
+                    languages = emptyList(),
+                    education = emptyList(),
+                    locale = locale,
+                )
+            val metadata =
+                PageMetadata(
+                    title = "${page.title} – ${personalInfo.name}",
+                    description = page.description,
+                    canonicalUrl = "$baseUrl${document.path(locale)}",
+                    socialImageUrl = "$baseUrl/static/images/profile-social.jpg",
+                    modifiedTime = modifiedTime,
+                    alternates =
+                        SiteLocale.entries.map { it.code to "$baseUrl${document.path(it)}" } +
+                            ("x-default" to "$baseUrl${document.path(SiteLocale.EN)}"),
+                    ogLocale = ogLocale(locale),
+                )
+            websiteView.render(PageModel.Legal(document, page, metadata, viewModel))
+        }
+
     override fun renderError(message: String) = websiteView.renderError(message)
 
     private fun buildHomeMetadata(
@@ -151,6 +187,7 @@ class WebsiteService(
             socialImageUrl = socialImageUrl,
             ogType = "website",
             publishedTime = "2025-11-02T00:00:00+01:00",
+            modifiedTime = modifiedTime,
             structuredDataJsonLd = createPersonSchema(personalInfo, baseUrl, socialImageUrl, metaDescription),
             alternates = alternates("/"),
             ogLocale = ogLocale(locale),
@@ -170,6 +207,7 @@ class WebsiteService(
             canonicalUrl = canonical,
             socialImageUrl = "$baseUrl/static/images/profile-social.jpg",
             ogType = "article",
+            modifiedTime = modifiedTime,
             structuredDataJsonLd = createProjectSchema(project, canonical, authorName),
             alternates = alternates(path),
             ogLocale = ogLocale(locale),
@@ -232,7 +270,8 @@ class WebsiteService(
                 \"name\": \"$authorName\"
               },
               \"genre\": \"${project.category}\",
-              \"headline\": \"${project.name}\"
+              \"headline\": \"${project.name}\",
+              \"dateModified\": \"${ContentDates.LAST_UPDATED}\"
             }
             """.trimIndent()
     }
