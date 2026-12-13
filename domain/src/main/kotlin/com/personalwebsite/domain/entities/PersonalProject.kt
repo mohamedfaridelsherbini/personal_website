@@ -16,9 +16,16 @@ data class PersonalProject(
     val metrics: List<String> = emptyList(),
     val links: List<ProjectLink> = emptyList(),
     val featured: Boolean = false,
+    val sections: List<CaseSection> = emptyList(),
+    val diagram: String? = null,
 )
 
 data class ProjectLink(
     val label: String,
     val url: String,
+)
+
+data class CaseSection(
+    val heading: String,
+    val body: String,
 )

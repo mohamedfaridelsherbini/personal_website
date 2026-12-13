@@ -82,6 +82,10 @@ class PageHeadComponent {
         builder.appendLine("    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">")
         builder.appendLine("    <meta name=\"description\" content=\"$encodedDescription\">")
         builder.appendLine("    <link rel=\"canonical\" href=\"${metadata.canonicalUrl}\">")
+        metadata.alternates.forEach { (hreflang, href) ->
+            builder.appendLine("    <link rel=\"alternate\" hreflang=\"$hreflang\" href=\"$href\">")
+        }
+        builder.appendLine("    <meta property=\"og:locale\" content=\"${metadata.ogLocale}\">")
         builder.appendLine("    <meta property=\"og:type\" content=\"${metadata.ogType}\">")
         builder.appendLine("    <meta property=\"og:title\" content=\"${metadata.title}\">")
         builder.appendLine("    <meta property=\"og:description\" content=\"$encodedDescription\">")

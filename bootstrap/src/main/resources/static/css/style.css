@@ -2337,3 +2337,37 @@ header { padding: 0 max(24px, calc((100% - 1200px) / 2)); }
 .admin-entry[open] { padding-bottom: 16px; }
 .admin-entry > summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
 .admin-entry--new > summary { color: var(--ds-slate); }
+
+/* Bilingual home page: hero details, proof strip, featured links, earlier work, case study */
+.hero-role { margin: 0; font-family: var(--ds-heading); font-size: clamp(24px, 3vw, 36px); font-weight: 600; color: var(--ds-graphite); }
+.hero-open-to { margin: 0; color: var(--ds-slate); }
+.hero-open-to a { color: var(--ds-blue); font-weight: 600; overflow-wrap: anywhere; }
+.proof-strip { background: var(--ds-surface); border-block: 1px solid var(--ds-border); padding: 32px 0; }
+.proof-strip-grid { list-style: none; margin-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.proof-strip-grid strong { display: block; font-family: var(--ds-heading); font-size: 24px; color: var(--ds-graphite); }
+.proof-strip-grid span { color: var(--ds-slate); }
+.lang-switch { display: inline-flex; align-items: center; font-weight: 600; }
+.lang-switch a { padding: 12px 6px; color: var(--ds-slate); text-decoration: none; }
+.lang-switch a + a { border-left: 1px solid var(--ds-border); }
+.lang-switch a[aria-current="true"] { color: var(--ds-blue); }
+.big-project { justify-content: space-between; gap: 32px; }
+.big-project-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.big-project-links a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.big-project--light .big-project-links a { color: var(--ds-graphite); }
+.earlier-work summary { cursor: pointer; }
+.earlier-work summary h2 { display: inline; margin-right: 16px; }
+.earlier-work .more-projects-grid { margin-top: 32px; }
+.contact-lead { max-width: 760px; font-size: 20px; line-height: 1.55; color: var(--ds-graphite); }
+.link-card-grid { grid-template-columns: repeat(3, 1fr); }
+.contact-cvs { margin-top: 24px; }
+.case-section { padding-block: 24px; }
+.case-section p { max-width: 760px; line-height: 1.6; color: var(--ds-slate); }
+.case-diagram { overflow-x: auto; padding: 24px; border: 1px solid var(--ds-border); border-radius: 12px; background: var(--ds-surface); color: var(--ds-graphite); }
+
+@media (max-width: 960px) {
+  .proof-strip-grid { grid-template-columns: 1fr 1fr; }
+  .link-card-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .proof-strip-grid { grid-template-columns: 1fr; }
+}

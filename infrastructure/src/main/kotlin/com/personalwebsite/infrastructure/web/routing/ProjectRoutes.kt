@@ -1,6 +1,7 @@
 package com.personalwebsite.infrastructure.web.routing
 
 import com.personalwebsite.application.website.WebsiteQueries
+import com.personalwebsite.domain.entities.SiteLocale
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call
 import io.ktor.server.response.respondText
@@ -11,7 +12,14 @@ import mu.KotlinLogging
 private val logger = KotlinLogging.logger {}
 
 fun Routing.projectRoutes(websiteQueries: WebsiteQueries) {
-    get("/projects/{slug}") {
+    SiteLocale.entries.forEach { locale -> projectRoute(websiteQueries, locale) }
+}
+
+private fun Routing.projectRoute(
+    websiteQueries: WebsiteQueries,
+    locale: SiteLocale,
+) {
+    get("${locale.pathPrefix}/projects/{slug}") {
         val slug = call.parameters["slug"]
 
         if (slug.isNullOrBlank()) {
@@ -20,7 +28,7 @@ fun Routing.projectRoutes(websiteQueries: WebsiteQueries) {
         }
 
         try {
-            val html = websiteQueries.renderProject(slug)
+            val html = websiteQueries.renderProject(slug, locale)
             call.respondText(html, HtmlUtf8)
         } catch (missing: NoSuchElementException) {
             val errorHtml = websiteQueries.renderError("Project not found")

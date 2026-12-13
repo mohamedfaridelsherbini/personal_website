@@ -1,0 +1,10 @@
+{
+  "name": "Mohamed ElSherbini",
+  "title": "Senior Software Engineer",
+  "summary": "Ich bin Senior Software Engineer mit über 10 Jahren Erfahrung in der Produktentwicklung mit Kotlin und Java. Mein Schwerpunkt ist Android und mobile Architektur; zusätzlich entwickle ich Backend-Services mit Ktor, habe an Backend-Aufgaben mit Spring Boot mitgearbeitet und baue Web-Apps mit React und TypeScript.\n\nVon 2022 bis 2026 habe ich bei CHECK24 an stark frequentierten Funktionen für den Kreditvergleich gearbeitet. Dort habe ich die Auslagerung eines großen wiederverwendbaren Moduls geleitet, das mehrere andere Teams übernommen haben; die Build-Zeiten sanken um 30 %. Seit September 2026 arbeite ich selbstständig. Ich habe AlaBal entwickelt, eine Kotlin-Multiplatform-App in beiden Stores, und die Android-App von Eldaem.\n\nBevor sich ein Team auf eine Idee festlegt, baue ich einen POC oder eine Demo und schreibe ein RFC für die großen Entscheidungen. Mit Claude Code, Cursor und pen.dev komme ich früh zu einem lauffähigen Prototyp, und ich prüfe, was diese Tools erzeugen.\n\nIch wohne in Augsburg und habe eine Niederlassungserlaubnis. Deutsch: A2, Ziel B1 bis 2027.",
+  "location": "Augsburg, Bayern, Deutschland",
+  "phone": "+49 172 6079066",
+  "email": "m.farid.shawky@gmail.com",
+  "linkedin": "https://linkedin.com/in/mofaridelsherbini",
+  "github": "https://github.com/mohamedfaridelsherbini"
+}

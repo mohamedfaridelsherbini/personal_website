@@ -1,0 +1,78 @@
+[
+  {
+    "company": "Selbstständig / Freiberuflich",
+    "position": "Senior Software Engineer",
+    "location": "Augsburg, Deutschland",
+    "period": "09/2026 – heute",
+    "responsibilities": [
+      "Entwicklung und Veröffentlichung von AlaBal, einer standortbasierten Erinnerungs-App, live bei Google Play und im App Store: gemeinsame Logik mit Kotlin Multiplatform, UIs in Jetpack Compose und SwiftUI, Core Location Region Monitoring, XCTest und XCUITest. iOS-Signierung, App Store Connect und Apple-Review selbst durchgeführt.",
+      "Aufbau des AlaBal-Backends und der Tools: Firebase (Auth, Firestore, FCM, Crashlytics), TypeScript Cloud Functions, im Emulator getestete Security Rules, ein React/TypeScript-Admin-Panel sowie CI und Deployment mit GitHub Actions.",
+      "Entwicklung des Eldaem-Android-Clients von Grund auf (19 Gradle-Module, Kotlin, Jetpack Compose, Hilt, Navigation 3, Firebase, MockK) sowie Weiterentwicklung und Refactoring der Web-App mit React, TypeScript, Vite, Tailwind CSS und Firebase.",
+      "Entwicklung und Betrieb der persönlichen Website als Kotlin-Backend mit Ktor und Koin (Clean Architecture, vier Module, serverseitig gerendertes HTML), mit Snapshot-Tests, ktlint und Deployment über GitHub Actions auf Cloud Run und Firebase Hosting."
+    ]
+  },
+  {
+    "company": "CHECK24 Vergleichsportal Finanzen GmbH",
+    "position": "Senior Software Engineer (Android)",
+    "location": "München, Deutschland",
+    "period": "09/2022 – 08/2026",
+    "responsibilities": [
+      "Leitung der Auslagerung eines großen wiederverwendbaren Moduls aus dem Haupt-App-Modul mit api/impl-Trennung, sodass mehrere andere Teams es in ihren eigenen Modulen nutzen konnten. Das Hauptmodul wurde kleiner, die Build-Zeiten sanken um 30 % und Teams konnten parallel entwickeln. Die Umstellung lief schrittweise, ohne Release-Stopp.",
+      "Entwicklung von POCs sowie Erstellung von RFCs und Architekturdokumentation zur Prüfung neuer Ideen vor der Umsetzung; Abstimmung mobiler API-Contracts mit Produkt, QA und Backend, Mitarbeit an kleineren Backend-Aufgaben mit Spring Boot und Unterstützung des Teams durch Code Reviews.",
+      "Entwicklung von Funktionen für den stark genutzten Kreditvergleich mit Kotlin, Jetpack Compose, MVI, Coroutines und Flow sowie Umsetzung von iOS-Funktionen in SwiftUI.",
+      "Aufbau eines plattformübergreifenden UI-Automatisierungsprojekts mit Appium und Selenium (30 Szenarien auf Android und iOS) und Erhöhung der Unit-Test-Abdeckung (JUnit, MockK, Espresso).",
+      "Verkürzung der CI-Laufzeiten durch Build-Caching und Test-Sharding in der Jenkins-, Docker- und Kubernetes-Pipeline.",
+      "Steuerung von Feature-Toggles und A/B-Tests über Firebase Remote Config; Überwachung der App-Stabilität mit Crashlytics und Firebase Analytics als Grundlage für Produktentscheidungen.",
+      "Einführung KI-gestützter Workflows (Cursor, Claude Code, GitHub Copilot) für Implementierung und interne Tools, inklusive KI-generierter, manuell geprüfter Testfälle und eines KI-Reviews vor jedem Pull Request."
+    ]
+  },
+  {
+    "company": "Evntoo",
+    "position": "Senior Android Engineer",
+    "location": "Kairo, Ägypten",
+    "period": "12/2020 – 09/2022",
+    "responsibilities": [
+      "Entwicklung von Kunden- und Anbieter-Apps mit Kotlin, MVVM, Room, RxKotlin und Firebase inklusive REST-API-Anbindung.",
+      "Entwicklung von POCs und Demos, um neue Produktideen vor der vollständigen Umsetzung zu validieren.",
+      "Integration von Google Play Billing, Payment-Gateways, verschlüsselter lokaler Speicherung und standortbasierten Funktionen.",
+      "Aufbau von CI/CD-Pipelines mit Jenkins und Docker; Mentoring von Entwicklern und Unterstützung des Teams durch Code Reviews."
+    ]
+  },
+  {
+    "company": "Julfar Consultancy Services",
+    "position": "Senior Android Engineer",
+    "location": "Kairo, Ägypten",
+    "period": "02/2019 – 12/2020",
+    "responsibilities": [
+      "Entwicklung von Android-Apps für Unternehmen und Behörden, darunter mRAK (Google Play, über 50.000 Installationen), mit Kotlin, MVI, Room, Coroutines, SAP-Integration und REST-APIs.",
+      "Umsetzung von QR-Scan, Live-Chat und Firebase-Modulen, Performance-Optimierung für leistungsschwache Geräte und automatisierte Tests mit JUnit, Mockito und Espresso."
+    ]
+  },
+  {
+    "company": "Felucca",
+    "position": "Mitgründer (nebenberuflich, Teilzeit)",
+    "location": "Kairo, Ägypten",
+    "period": "01/2017 – 03/2023",
+    "responsibilities": [
+      "Entwicklung von Consumer-Produkten von Grund auf, darunter GreenHub (Kotlin, Firebase, Jetpack) und FocusMusic (Java, MediaPlayer), mit REST-API-Anbindung und lokalen CI-Pipelines auf Docker-Basis."
+    ]
+  },
+  {
+    "company": "Mawared Company, Xpress Integration und SpotEG",
+    "position": "Android Engineer",
+    "location": "Ägypten",
+    "period": "2016 – 2019",
+    "responsibilities": [
+      "Android-Lösungen in Java und Kotlin für HR, Zeiterfassung, Karten, POS-Drucker und Embedded-Hardware sowie Entwicklung wiederverwendbarer Android-Bibliotheken."
+    ]
+  },
+  {
+    "company": "Freiberuflich / Selbstständig",
+    "position": "Android Engineer",
+    "location": "Ägypten",
+    "period": "2014 – 2016",
+    "responsibilities": [
+      "Entwicklung und Veröffentlichung von Android-Apps, darunter SPL Fantasy und eine Fingerabdruck-Zeiterfassung mit ZKTeco-Hardware-SDKs."
+    ]
+  }
+]

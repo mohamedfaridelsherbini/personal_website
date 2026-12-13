@@ -1,6 +1,7 @@
 package com.personalwebsite.domain.usecases
 
 import com.personalwebsite.domain.entities.PersonalInfo
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.repositories.PersonalInfoRepository
 
 /**
@@ -9,7 +10,7 @@ import com.personalwebsite.domain.repositories.PersonalInfoRepository
 class GetPersonalInfoUseCase(
     private val personalInfoRepository: PersonalInfoRepository,
 ) {
-    suspend operator fun invoke(): PersonalInfo {
-        return personalInfoRepository.getPersonalInfo()
+    suspend operator fun invoke(locale: SiteLocale = SiteLocale.EN): PersonalInfo {
+        return personalInfoRepository.getPersonalInfo(locale)
     }
 }

@@ -3,6 +3,7 @@ package com.personalwebsite.application.website
 import com.google.gson.Gson
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
@@ -18,6 +19,7 @@ import com.personalwebsite.infrastructure.content.PersonalProjectRepositoryImpl
 import com.personalwebsite.infrastructure.content.SkillRepositoryImpl
 import com.personalwebsite.infrastructure.content.WorkExperienceRepositoryImpl
 import com.personalwebsite.infrastructure.web.view.HtmlWebsiteView
+import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 import kotlinx.coroutines.runBlocking
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
@@ -98,6 +100,39 @@ class WebsiteViewSnapshotTest {
             val order = listOf("id=\"big-projects\"", "id=\"personal-projects\"", "id=\"about\"", "id=\"skills\"", "id=\"contact\"")
             assertEquals(order, order.sortedBy { html.indexOf(it) }, "home sections should keep design order")
         }
+
+    @Test
+    fun germanHomeIsTranslatedAndLinksBothLanguages() =
+        runBlocking {
+            val html = websiteQueries.renderHome(SiteLocale.DE)
+            listOf(
+                "<html lang=\"de\">",
+                "Berufserfahrung",
+                "09/2022 – 08/2026",
+                "href=\"/de/projects/check24-module-extraction\"",
+                "hreflang=\"en\" href=\"https://www.mohamedfaridelsherbini.com/\"",
+                "hreflang=\"de\" href=\"https://www.mohamedfaridelsherbini.com/de/\"",
+                SiteText.CV_DE_PATH,
+                SiteText.CV_EN_PATH,
+            ).forEach { assertTrue(html.contains(it), "$it should appear on the German home page") }
+        }
+
+    @Test
+    fun germanCaseStudyIsTranslated() =
+        runBlocking {
+            val html = websiteQueries.renderProject("check24-module-extraction", SiteLocale.DE)
+            listOf("Ausgangslage", "Abwägungen", "Ergebnis", "case-diagram").forEach {
+                assertTrue(html.contains(it), "$it should appear on the German case study")
+            }
+        }
+
+    @Test
+    fun bothCvFilesAreBundled() {
+        listOf(SiteText.CV_EN_PATH, SiteText.CV_DE_PATH).forEach { path ->
+            // The test runs in `infrastructure/`; the files ship with the `bootstrap` resources.
+            assertTrue(Path.of("../bootstrap/src/main/resources$path").exists(), "$path should exist")
+        }
+    }
 
     private fun assertMatchesSnapshot(
         name: String,

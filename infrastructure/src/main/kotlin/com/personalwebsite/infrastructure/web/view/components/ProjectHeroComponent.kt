@@ -2,6 +2,7 @@
 
 package com.personalwebsite.infrastructure.web.view.components
 import com.personalwebsite.domain.entities.PersonalProject
+import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
  * Project detail hero section.
@@ -10,6 +11,7 @@ object ProjectHeroComponent {
     fun append(
         builder: StringBuilder,
         project: PersonalProject,
+        text: SiteText,
     ) {
         builder.appendLine("        <section class=\"project-hero\">")
         if (!project.timeline.isNullOrBlank() || !project.role.isNullOrBlank()) {
@@ -26,7 +28,7 @@ object ProjectHeroComponent {
         builder.appendLine("            <p class=\"project-summary\">${project.summary}</p>")
         builder.appendLine("            <div class=\"project-meta\">")
         builder.appendLine("                <div class=\"project-meta-block\">")
-        builder.appendLine("                    <h3>Stack</h3>")
+        builder.appendLine("                    <h3>${text.stackLabel.escapeHtml()}</h3>")
         builder.appendLine("                    <div class=\"project-tags\">")
         project.techStack.split(" • ").forEach { tech ->
             builder.appendLine("                        <span class=\"project-tag\">$tech</span>")
@@ -35,7 +37,7 @@ object ProjectHeroComponent {
         builder.appendLine("                </div>")
         if (project.metrics.isNotEmpty()) {
             builder.appendLine("                <div class=\"project-meta-block\">")
-            builder.appendLine("                    <h3>Metrics</h3>")
+            builder.appendLine("                    <h3>${text.metricsLabel.escapeHtml()}</h3>")
             builder.appendLine("                    <ul class=\"project-metrics\">")
             project.metrics.forEach { metric ->
                 builder.appendLine("                        <li>$metric</li>")
@@ -45,7 +47,7 @@ object ProjectHeroComponent {
         }
         if (project.links.isNotEmpty()) {
             builder.appendLine("                <div class=\"project-meta-block\">")
-            builder.appendLine("                    <h3>Links</h3>")
+            builder.appendLine("                    <h3>${text.linksLabel.escapeHtml()}</h3>")
             builder.appendLine("                    <div class=\"project-links\">")
             project.links.forEach { link ->
                 builder.appendLine(

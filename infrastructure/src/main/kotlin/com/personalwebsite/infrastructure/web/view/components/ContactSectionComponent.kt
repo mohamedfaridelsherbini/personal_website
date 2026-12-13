@@ -3,33 +3,49 @@
 package com.personalwebsite.infrastructure.web.view.components
 
 import com.personalwebsite.domain.entities.PersonalInfo
+import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
- * GitHub and LinkedIn link cards.
+ * Contact line plus email, profile and CV link cards.
  */
 object ContactSectionComponent {
     fun append(
         builder: StringBuilder,
         personalInfo: PersonalInfo,
+        text: SiteText,
     ) {
         builder.appendLine("        <section class=\"page-section contact-section\" id=\"contact\" data-scroll-target=\"contact\">")
         builder.appendLine("            <div class=\"ds-container\">")
-        builder.appendLine("                <h2 class=\"ds-h2 ds-h2--xl\">Let’s build something thoughtful.</h2>")
+        builder.appendLine("                <h2 class=\"ds-h2 ds-h2--xl\">${text.contactTitle.escapeHtml()}</h2>")
+        builder.appendLine("                <p class=\"contact-lead\">${text.contactLead.escapeHtml()}</p>")
         builder.appendLine("                <div class=\"link-card-grid\">")
-        listOf(
-            Triple("GitHub", personalInfo.github, "Source code, libraries and automation work"),
-            Triple("LinkedIn", personalInfo.linkedin, "Experience, roles and contact"),
-        ).forEach { (title, href, desc) ->
-            val external = " target=\"_blank\" rel=\"noopener\""
-            val label = href.removePrefix("https://").removePrefix("http://")
-            builder.appendLine("                    <a class=\"link-card\" href=\"${href.escapeHtml()}\"$external>")
-            builder.appendLine("                        <h3>$title ↗</h3>")
-            builder.appendLine("                        <p>${desc.escapeHtml()}</p>")
-            builder.appendLine("                        <span class=\"link-card-url\">${label.escapeHtml()}</span>")
-            builder.appendLine("                    </a>")
+        card(builder, "Email", "mailto:${personalInfo.email}", text.emailDescription, personalInfo.email)
+        card(builder, "LinkedIn", personalInfo.linkedin, text.linkedinDescription, personalInfo.linkedin.removePrefix("https://"))
+        card(builder, "GitHub", personalInfo.github, text.githubDescription, personalInfo.github.removePrefix("https://"))
+        builder.appendLine("                </div>")
+        builder.appendLine("                <div class=\"hero-intro-actions contact-cvs\">")
+        listOf(SiteText.CV_EN_PATH to text.cvEn, SiteText.CV_DE_PATH to text.cvDe).forEach { (href, label) ->
+            builder.appendLine(
+                "                    <a href=\"$href\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\">${label.escapeHtml()}</a>",
+            )
         }
         builder.appendLine("                </div>")
         builder.appendLine("            </div>")
         builder.appendLine("        </section>")
+    }
+
+    private fun card(
+        builder: StringBuilder,
+        title: String,
+        href: String,
+        description: String,
+        label: String,
+    ) {
+        val external = if (href.startsWith("http")) " target=\"_blank\" rel=\"noopener\"" else ""
+        builder.appendLine("                    <a class=\"link-card\" href=\"${href.escapeHtml()}\"$external>")
+        builder.appendLine("                        <h3>$title ↗</h3>")
+        builder.appendLine("                        <p>${description.escapeHtml()}</p>")
+        builder.appendLine("                        <span class=\"link-card-url\">${label.escapeHtml()}</span>")
+        builder.appendLine("                    </a>")
     }
 }

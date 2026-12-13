@@ -1,5 +1,6 @@
 package com.personalwebsite.infrastructure.content
 
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.entities.Skill
 import com.personalwebsite.domain.repositories.SkillRepository
 
@@ -9,5 +10,5 @@ import com.personalwebsite.domain.repositories.SkillRepository
 class SkillRepositoryImpl(
     private val contentLoader: ContentLoader,
 ) : SkillRepository {
-    override suspend fun getSkills(): List<Skill> = contentLoader.load("content/skills.json")
+    override suspend fun getSkills(locale: SiteLocale): List<Skill> = contentLoader.loadLocalized("skills.json", locale)
 }

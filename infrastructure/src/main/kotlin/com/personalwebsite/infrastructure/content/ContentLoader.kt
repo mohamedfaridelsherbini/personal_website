@@ -3,6 +3,7 @@ package com.personalwebsite.infrastructure.content
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
 import com.google.gson.reflect.TypeToken
+import com.personalwebsite.domain.entities.SiteLocale
 import java.io.InputStream
 import java.io.InputStreamReader
 import java.nio.charset.StandardCharsets
@@ -50,6 +51,20 @@ class ContentLoader(
             }
         } as T
     }
+
+    /**
+     * Load `content/<fileName>` for [locale]. A translation in `content/<code>/` wins; without one the
+     * English file is served, so a missing translation never takes the page down.
+     */
+    inline fun <reified T> loadLocalized(
+        fileName: String,
+        locale: SiteLocale,
+    ): T {
+        val translated = "content/${locale.code}/$fileName"
+        return load(if (locale != SiteLocale.EN && exists(translated)) translated else "content/$fileName")
+    }
+
+    fun exists(path: String): Boolean = openStream(path)?.use { true } ?: false
 
     fun clearCache() {
         cache.clear()
