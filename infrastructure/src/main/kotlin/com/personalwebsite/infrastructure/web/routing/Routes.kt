@@ -31,6 +31,7 @@ fun Application.registerRoutes(
         staticFiles("/static/files", adminContentService.resumeDirectory().toFile())
         // The old single-CV link is already out in the world.
         get("/static/files/Mohamed_ElSherbini_Resume.pdf") { call.respondRedirect(SiteText.CV_EN_PATH) }
+        cvRoutes(adminContentService)
         staticResources("/static", "static")
         homeRoutes(websiteQueries)
         projectRoutes(websiteQueries)

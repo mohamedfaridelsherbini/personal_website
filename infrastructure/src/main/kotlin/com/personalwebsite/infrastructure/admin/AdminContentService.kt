@@ -18,7 +18,7 @@ class AdminContentService(
     private val renderCache: RenderCache,
     contentRootOverride: Path? = System.getenv("CONTENT_DIR")?.takeIf { it.isNotBlank() }?.let { Paths.get(it) },
     resumeDir: Path = Paths.get(System.getenv("RESUME_DIR") ?: "bootstrap/src/main/resources/static/files"),
-    private val resumeFileName: String = System.getenv("RESUME_FILENAME") ?: "Mohamed_ElSherbini_Resume.pdf",
+    private val resumeFileName: String = System.getenv("RESUME_FILENAME") ?: "Mohamed_ElSherbini_CV_EN.pdf",
 ) {
     data class ContentSection(
         val id: String,
