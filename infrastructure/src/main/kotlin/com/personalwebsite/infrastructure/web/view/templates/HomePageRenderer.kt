@@ -43,7 +43,7 @@ class HomePageRenderer(
             SkillsSectionComponent.append(this, site.skills, text)
             EducationSectionComponent.append(this, site.education, site.languages, text)
             ContactSectionComponent.append(this, personalInfo, text)
-            QuoteSectionComponent.append(this, personalInfo)
+            QuoteSectionComponent.append(this, personalInfo, text)
             appendLine("    </main>")
             FooterComponent.append(this, personalInfo, text)
             CompanionComponent.append(this, personalInfo, withWelcome = true, text = text)

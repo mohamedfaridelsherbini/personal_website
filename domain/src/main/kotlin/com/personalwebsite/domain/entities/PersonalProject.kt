@@ -18,6 +18,8 @@ data class PersonalProject(
     val featured: Boolean = false,
     val sections: List<CaseSection> = emptyList(),
     val diagram: String? = null,
+    /** Language the text fields are written in; stays English when there is no translation. */
+    val textLocale: SiteLocale = SiteLocale.EN,
 )
 
 data class ProjectLink(

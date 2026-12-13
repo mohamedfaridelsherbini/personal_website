@@ -16,7 +16,7 @@ object ProjectHighlightsComponent {
         if (project.highlights.isEmpty()) return
         builder.appendLine("        <section class=\"project-section\">")
         builder.appendLine("            <h2>${text.highlightsTitle.escapeHtml()}</h2>")
-        builder.appendLine("            <ul class=\"project-highlights\">")
+        builder.appendLine("            <ul class=\"project-highlights\"${text.langAttribute(project.textLocale)}>")
         project.highlights.forEach { highlight ->
             builder.appendLine("                <li>$highlight</li>")
         }

@@ -62,6 +62,9 @@ data class SiteText(
 
     fun projectPath(slug: String): String = "${locale.pathPrefix}/projects/$slug"
 
+    /** ` lang="…"` for a block whose text is not in the page's language, otherwise nothing. */
+    fun langAttribute(contentLocale: SiteLocale): String = if (contentLocale == locale) "" else " lang=\"${contentLocale.code}\""
+
     companion object {
         const val CV_EN_PATH = "/static/cv/Mohamed_ElSherbini_CV_EN.pdf"
         const val CV_DE_PATH = "/static/cv/Mohamed_ElSherbini_CV_DE.pdf"

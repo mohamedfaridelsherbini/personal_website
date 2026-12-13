@@ -17,6 +17,7 @@
     "category": "Fallstudie",
     "role": "Leitung der Auslagerung",
     "description": "Wie wir ein großes wiederverwendbares Modul aus dem Haupt-App-Modul ausgelagert, die Build-Zeiten um 30 % gesenkt und parallele Entwicklung ermöglicht haben, ohne Releases zu stoppen.",
+    "diagram": "Haupt-App-Modul ──▶ feature:api ◀── Module anderer Teams\n       │                 ▲\n       └ Verdrahtung ─▶ feature:impl",
     "sections": [
       {
         "heading": "Ausgangslage",

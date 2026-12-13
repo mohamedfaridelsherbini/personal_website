@@ -121,9 +121,18 @@ class WebsiteViewSnapshotTest {
     fun germanCaseStudyIsTranslated() =
         runBlocking {
             val html = websiteQueries.renderProject("check24-module-extraction", SiteLocale.DE)
-            listOf("Ausgangslage", "Abwägungen", "Ergebnis", "case-diagram").forEach {
+            listOf("Ausgangslage", "Abwägungen", "Ergebnis", "case-diagram", "Verdrahtung").forEach {
                 assertTrue(html.contains(it), "$it should appear on the German case study")
             }
+        }
+
+    @Test
+    fun untranslatedProjectsAreMarkedAsEnglishOnGermanPages() =
+        runBlocking {
+            val untranslated = websiteQueries.renderProject("spl-fantasy", SiteLocale.DE)
+            assertTrue(untranslated.contains("<h1 class=\"project-title\" lang=\"en\">"), "English title should be marked")
+            val translated = websiteQueries.renderProject("alabal", SiteLocale.DE)
+            assertTrue(translated.contains("<h1 class=\"project-title\">"), "German title should inherit the page language")
         }
 
     @Test

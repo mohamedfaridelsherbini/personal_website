@@ -26,12 +26,13 @@ object BigProjectsComponent {
         projects.filter { it.featured }.forEachIndexed { index, project ->
             val tone = if (index == 0) "big-project--featured" else "big-project--light"
             val action = if (project.sections.isNotEmpty()) text.readCaseStudy else text.explore(project.name)
+            val lang = text.langAttribute(project.textLocale)
             // A card with outside links cannot itself be a link, so the actions sit side by side inside it.
             builder.appendLine("                    <article class=\"big-project $tone\">")
             builder.appendLine("                        <div>")
-            builder.appendLine("                            <p class=\"big-project-status\">${project.category.escapeHtml()}</p>")
-            builder.appendLine("                            <h3>${project.name.escapeHtml()}</h3>")
-            builder.appendLine("                            <p class=\"big-project-desc\">${project.description.escapeHtml()}</p>")
+            builder.appendLine("                            <p class=\"big-project-status\"$lang>${project.category.escapeHtml()}</p>")
+            builder.appendLine("                            <h3$lang>${project.name.escapeHtml()}</h3>")
+            builder.appendLine("                            <p class=\"big-project-desc\"$lang>${project.description.escapeHtml()}</p>")
             builder.appendLine("                        </div>")
             builder.appendLine("                        <div class=\"big-project-links\">")
             builder.appendLine(

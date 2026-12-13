@@ -13,6 +13,7 @@ object ProjectHeroComponent {
         project: PersonalProject,
         text: SiteText,
     ) {
+        val lang = text.langAttribute(project.textLocale)
         builder.appendLine("        <section class=\"project-hero\">")
         if (!project.timeline.isNullOrBlank() || !project.role.isNullOrBlank()) {
             builder.appendLine("            <div class=\"project-pills\">")
@@ -20,12 +21,12 @@ object ProjectHeroComponent {
                 builder.appendLine("                <span class=\"project-pill\">$it</span>")
             }
             project.role?.let {
-                builder.appendLine("                <span class=\"project-pill\">$it</span>")
+                builder.appendLine("                <span class=\"project-pill\"$lang>$it</span>")
             }
             builder.appendLine("            </div>")
         }
-        builder.appendLine("            <h1 class=\"project-title\">${project.name}</h1>")
-        builder.appendLine("            <p class=\"project-summary\">${project.summary}</p>")
+        builder.appendLine("            <h1 class=\"project-title\"$lang>${project.name}</h1>")
+        builder.appendLine("            <p class=\"project-summary\"$lang>${project.summary}</p>")
         builder.appendLine("            <div class=\"project-meta\">")
         builder.appendLine("                <div class=\"project-meta-block\">")
         builder.appendLine("                    <h3>${text.stackLabel.escapeHtml()}</h3>")
@@ -38,7 +39,7 @@ object ProjectHeroComponent {
         if (project.metrics.isNotEmpty()) {
             builder.appendLine("                <div class=\"project-meta-block\">")
             builder.appendLine("                    <h3>${text.metricsLabel.escapeHtml()}</h3>")
-            builder.appendLine("                    <ul class=\"project-metrics\">")
+            builder.appendLine("                    <ul class=\"project-metrics\"$lang>")
             project.metrics.forEach { metric ->
                 builder.appendLine("                        <li>$metric</li>")
             }

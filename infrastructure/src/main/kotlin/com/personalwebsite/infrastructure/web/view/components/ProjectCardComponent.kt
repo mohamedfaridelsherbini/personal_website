@@ -16,15 +16,16 @@ object ProjectCardComponent {
         indent: String = "                    ",
     ) {
         val meta = listOfNotNull(project.role, project.timeline).filter { it.isNotBlank() }.joinToString(" · ")
+        val lang = text.langAttribute(project.textLocale)
         builder.appendLine(
             "$indent<a class=\"more-project-card\" href=\"${text.projectPath(
                 project.slug,
             ).escapeHtml()}\" data-category=\"${project.category.escapeHtml()}\">",
         )
-        builder.appendLine("$indent    <span class=\"more-project-category\">${project.category.escapeHtml()}</span>")
-        builder.appendLine("$indent    <h3>${project.name.escapeHtml()}</h3>")
-        if (meta.isNotEmpty()) builder.appendLine("$indent    <p class=\"more-project-meta\">${meta.escapeHtml()}</p>")
-        builder.appendLine("$indent    <p class=\"more-project-desc\">${project.description.escapeHtml()}</p>")
+        builder.appendLine("$indent    <span class=\"more-project-category\"$lang>${project.category.escapeHtml()}</span>")
+        builder.appendLine("$indent    <h3$lang>${project.name.escapeHtml()}</h3>")
+        if (meta.isNotEmpty()) builder.appendLine("$indent    <p class=\"more-project-meta\"$lang>${meta.escapeHtml()}</p>")
+        builder.appendLine("$indent    <p class=\"more-project-desc\"$lang>${project.description.escapeHtml()}</p>")
         builder.appendLine("$indent    <ul class=\"more-project-tags\">")
         project.techStack.split(" • ").filter { it.isNotBlank() }.forEach { tech ->
             builder.appendLine("$indent        <li>${tech.escapeHtml()}</li>")

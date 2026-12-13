@@ -20,7 +20,7 @@ class PersonalProjectRepositoryImpl(
 
         // Translations overlay by slug, so a project added in the admin still shows up (in English).
         val overlay: Map<String, ProjectText> = contentLoader.load(overlayPath)
-        return projects.map { project -> overlay[project.slug]?.applyTo(project) ?: project }
+        return projects.map { project -> overlay[project.slug]?.applyTo(project, locale) ?: project }
     }
 
     private data class ProjectText(
@@ -30,8 +30,12 @@ class PersonalProjectRepositoryImpl(
         val role: String? = null,
         val highlights: List<String>? = null,
         val sections: List<CaseSection>? = null,
+        val diagram: String? = null,
     ) {
-        fun applyTo(project: PersonalProject): PersonalProject =
+        fun applyTo(
+            project: PersonalProject,
+            locale: SiteLocale,
+        ): PersonalProject =
             project.copy(
                 name = name ?: project.name,
                 description = description ?: project.description,
@@ -40,6 +44,8 @@ class PersonalProjectRepositoryImpl(
                 role = role ?: project.role,
                 highlights = highlights ?: project.highlights,
                 sections = sections ?: project.sections,
+                diagram = diagram ?: project.diagram,
+                textLocale = locale,
             )
     }
 

@@ -35,7 +35,7 @@ class ProjectPageRenderer(
             ProjectHighlightsComponent.append(this, page.project, text)
             CaseStudyComponent.append(this, page.project, text)
             RelatedProjectsComponent.append(this, relatedProjects, text)
-            QuoteSectionComponent.append(this, personalInfo)
+            QuoteSectionComponent.append(this, personalInfo, text)
             appendLine("    </main>")
             FooterComponent.append(this, personalInfo, text)
             CompanionComponent.append(this, personalInfo, withWelcome = false, text = text)
