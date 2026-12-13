@@ -6,7 +6,7 @@ import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
- * Contact line plus email, profile and CV link cards.
+ * Contact line plus email, profile cards and the CV button.
  */
 object ContactSectionComponent {
     fun append(
@@ -24,11 +24,9 @@ object ContactSectionComponent {
         card(builder, "GitHub", personalInfo.github, text.githubDescription, personalInfo.github.removePrefix("https://"))
         builder.appendLine("                </div>")
         builder.appendLine("                <div class=\"hero-intro-actions contact-cvs\">")
-        listOf(SiteText.CV_EN_PATH to text.cvEn, SiteText.CV_DE_PATH to text.cvDe).forEach { (href, label) ->
-            builder.appendLine(
-                "                    <a href=\"$href\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\">${label.escapeHtml()}</a>",
-            )
-        }
+        builder.appendLine(
+            "                    <a href=\"${text.cvPath}\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\">${text.cvLabel.escapeHtml()}</a>",
+        )
         builder.appendLine("                </div>")
         builder.appendLine("            </div>")
         builder.appendLine("        </section>")

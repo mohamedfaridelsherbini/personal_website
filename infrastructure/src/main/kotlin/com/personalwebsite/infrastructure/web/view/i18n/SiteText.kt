@@ -19,8 +19,8 @@ data class SiteText(
     val heroTagline: String,
     val heroLead: String,
     val heroOpenTo: String,
-    val cvEn: String,
-    val cvDe: String,
+    val cvLabel: String,
+    val cvShortLabel: String,
     val emailMe: String,
     val proofLabel: String,
     val proof: List<Pair<String, String>>,
@@ -51,7 +51,6 @@ data class SiteText(
     val diagramLabel: String,
     val otherProjects: String,
     val welcomeTitle: String,
-    val welcomeCopy: String,
     val welcomeAction: String,
     val contactOptions: String,
     val companionNote: String,
@@ -59,6 +58,9 @@ data class SiteText(
 ) {
     /** Path of the home page in this language. */
     val homePath: String get() = if (locale == SiteLocale.EN) "/" else "${locale.pathPrefix}/"
+
+    /** The CV in this language. Each language version links only its own. */
+    val cvPath: String get() = if (locale == SiteLocale.EN) CV_EN_PATH else CV_DE_PATH
 
     fun projectPath(slug: String): String = "${locale.pathPrefix}/projects/$slug"
 
@@ -85,10 +87,10 @@ data class SiteText(
                 navContact = "Contact",
                 toggleNavigation = "Toggle navigation",
                 heroTagline = "Kotlin · Mobile & Backend · Rapid Prototyping",
-                heroLead = "I build Android and Kotlin Multiplatform apps and the Kotlin backends behind them, from the first prototype to the store release.",
+                heroLead = "I build Android and Kotlin Multiplatform apps and their backends, from the first prototype to the store release.",
                 heroOpenTo = "Open to Senior Software / Android / Mobile roles · Augsburg, Munich or remote (Germany)",
-                cvEn = "Download CV (EN)",
-                cvDe = "Lebenslauf (DE)",
+                cvLabel = "Download CV",
+                cvShortLabel = "CV",
                 emailMe = "Email me",
                 proofLabel = "Key facts",
                 proof =
@@ -131,7 +133,6 @@ data class SiteText(
                 diagramLabel = "Module dependencies",
                 otherProjects = "Other projects",
                 welcomeTitle = "Hi, I’m Mohamed.",
-                welcomeCopy = "Welcome to my portfolio.",
                 welcomeAction = "Explore my work",
                 contactOptions = "Open contact options",
                 companionNote = "No chat, microphone or online status.",
@@ -148,10 +149,10 @@ data class SiteText(
                 navContact = "Kontakt",
                 toggleNavigation = "Navigation ein- oder ausblenden",
                 heroTagline = "Kotlin · Mobile & Backend · Rapid Prototyping",
-                heroLead = "Ich entwickle Android- und Kotlin-Multiplatform-Apps und die Kotlin-Backends dahinter, vom ersten Prototyp bis zum Store-Release.",
+                heroLead = "Ich entwickle Android- und Kotlin-Multiplatform-Apps samt Backends, vom ersten Prototyp bis zum Store-Release.",
                 heroOpenTo = "Offen für Positionen als Senior Software / Android / Mobile Engineer · Augsburg, München oder remote (Deutschland)",
-                cvEn = "CV (English)",
-                cvDe = "Lebenslauf herunterladen",
+                cvLabel = "Lebenslauf herunterladen",
+                cvShortLabel = "Lebenslauf",
                 emailMe = "E-Mail schreiben",
                 proofLabel = "Eckdaten",
                 proof =
@@ -194,7 +195,6 @@ data class SiteText(
                 diagramLabel = "Modulabhängigkeiten",
                 otherProjects = "Weitere Projekte",
                 welcomeTitle = "Hallo, ich bin Mohamed.",
-                welcomeCopy = "Willkommen in meinem Portfolio.",
                 welcomeAction = "Projekte ansehen",
                 contactOptions = "Kontaktmöglichkeiten öffnen",
                 companionNote = "Kein Chat, kein Mikrofon, kein Online-Status.",

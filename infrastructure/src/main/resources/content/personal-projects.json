@@ -28,7 +28,7 @@
     "slug": "eldaem",
     "category": "Mobile & web app",
     "featured": true,
-    "description": "Android client built from scratch in 19 Gradle modules (Compose, Hilt, Navigation 3, Firebase, MockK), plus the React/TypeScript web app.",
+    "description": "Android client built from scratch in 19 Gradle modules (Compose, Hilt, Navigation 3, Firebase, MockK). I also developed and refactored the React/TypeScript web app.",
     "techStack": "Kotlin • Jetpack Compose • Hilt • Navigation 3 • Firebase • React • TypeScript",
     "links": [
       {

@@ -10,7 +10,7 @@
   },
   "eldaem": {
     "category": "Mobile & Web App",
-    "description": "Android-Client von Grund auf in 19 Gradle-Modulen (Compose, Hilt, Navigation 3, Firebase, MockK) sowie die Web-App in React/TypeScript."
+    "description": "Android-Client von Grund auf in 19 Gradle-Modulen (Compose, Hilt, Navigation 3, Firebase, MockK), dazu Weiterentwicklung und Refactoring der Web-App in React/TypeScript."
   },
   "check24-module-extraction": {
     "name": "CHECK24 Modul-Auslagerung",
