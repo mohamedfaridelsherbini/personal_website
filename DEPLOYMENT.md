@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). GitHub Actions builds and deploys on every push to `main`. The old droplet/Docker Compose path is kept below as a legacy/local option only.
+Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). GitHub Actions deploys `main` after CI passes. The old DigitalOcean path is described at the end.
 
 ## Prerequisites
 
@@ -94,15 +94,6 @@ In the Firebase console: **Hosting → Add custom domain** → `www.mohamedfarid
 ### Storage note
 
 Cloud Run's filesystem is ephemeral per revision/instance. The `/admin` panel's "save" writes JSON content and résumé uploads to local disk (`CONTENT_DIR`/`RESUME_DIR`) — on Cloud Run those edits do **not** persist across redeploys or scale-to-zero. If in-browser content editing needs to survive, migrate `AdminContentService` to Cloud Storage/Firestore first. For now, content changes should go through git (edit the JSON in `infrastructure/src/main/resources/content/`, commit, push).
-
-## Uptime Monitoring
-
-`bin/uptime-check.sh` still works against any URL:
-
-```bash
-LOG_PATH=/var/log/personal-website-uptime.log \
-bin/uptime-check.sh https://www.mohamedfaridelsherbini.com
-```
 
 ## Legacy: DigitalOcean droplet
 

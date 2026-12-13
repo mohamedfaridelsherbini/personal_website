@@ -1,76 +1,65 @@
-# Development Setup
+# Development
 
-## Prerequisites
+## You need
 
-- Java 17 or higher
-- Gradle (wrapper included)
+- Java 21
+- Nothing else: the Gradle wrapper is in the repository
 
-## Getting Started
+## Content
 
-### 1. Clone or Download the Project
+All page content is JSON in `infrastructure/src/main/resources/content/`:
 
-If you haven't already, navigate to the project directory:
-```bash
-cd personal-website
-```
+- `personal-info.json`: name, title, summary, contact links
+- `work-experience.json`: jobs
+- `education.json`: degrees
+- `skills.json`: skill groups
+- `personal-projects.json`: projects and case studies
+- `languages.json`: spoken languages
+- `de/`: German text for the files above
 
-### 2. Seed Profile Content (optional)
+Fixed interface text, such as button labels, is in `SiteText.kt`. Restart the app after editing.
 
-All résumé-style data now lives in JSON under `infrastructure/src/main/resources/content/`:
+## Run
 
-- `personal-info.json` – name, title, summary, contact links
-- `work-experience.json` – experience cards
-- `skills.json` – skill clusters
-- `personal-projects.json` – notable projects / open source
-- `languages.json` – language list
-
-Edit the content files, restart the app, and the repositories will rehydrate the view models automatically.
-
-### 3. Run the Application
-
-You can run the application in several ways:
-
-#### Option A: Using Gradle
 ```bash
 ./gradlew :bootstrap:run
 ```
 
-#### Option B: Using Gradle with specific JVM arguments
-```bash
-./gradlew :bootstrap:run -Dorg.gradle.jvmargs="-Xmx2g"
-```
+Then open `http://localhost:8080`.
 
-#### Option C: Build and run the fat JAR
+To build and run one JAR:
+
 ```bash
 ./gradlew :bootstrap:shadowJar
 java -jar bootstrap/build/libs/app-all.jar
 ```
 
-### 4. Access the Website
+## Test
 
-Once the application is running, open your browser at:
-```
-http://localhost:8080
-```
-
-### 5. Run Tests
-
-Execute the test suite:
 ```bash
 ./gradlew test
 ```
 
-Snapshot expectations for the home page and the featured project live in `infrastructure/src/test/resources/snapshots/`. To regenerate them after copy tweaks, set `UPDATE_SNAPSHOTS=true` before running the tests or add the environment variable to your GitHub Actions workflow.
+Expected HTML for the home page and one project page is in `infrastructure/src/test/resources/snapshots/`. After you change the text or markup on purpose, update it on your machine and check the diff:
 
-### 6. Run Lint
+```bash
+UPDATE_SNAPSHOTS=true ./gradlew test
+```
+
+Do not set `UPDATE_SNAPSHOTS` in CI. The tests would overwrite the expected files and stop catching changes.
+
+## Lint
+
 ```bash
 ./gradlew ktlintCheck
 ```
-Runs the same quality gate that GitHub Actions enforces before packaging.
 
-Need the standalone CLI for quick checks? Install it without committing big binaries:
+CI runs the same check. For the standalone ktlint tool:
+
 ```bash
 ./tools/install-ktlint.sh 1.2.1 .ktlint-bin/ktlint
+```
+
+```bash
 .ktlint-bin/ktlint --version
 ```
-Then point any local scripts to the downloaded binary (kept out of git by default).
