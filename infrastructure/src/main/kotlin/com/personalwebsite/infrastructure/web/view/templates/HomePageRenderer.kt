@@ -14,6 +14,7 @@ import com.personalwebsite.infrastructure.web.view.components.ProjectsSectionCom
 import com.personalwebsite.infrastructure.web.view.components.QuoteSectionComponent
 import com.personalwebsite.infrastructure.web.view.components.SkillsOverviewComponent
 import com.personalwebsite.infrastructure.web.view.components.SkillsSectionComponent
+import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
  * Renders the home page using reusable components.
@@ -24,27 +25,28 @@ class HomePageRenderer(
     fun render(page: PageModel.Home): String {
         val site = page.site
         val personalInfo = site.personalInfo
+        val text = SiteText.of(site.locale)
 
         return buildString {
             appendLine("<!DOCTYPE html>")
-            appendLine("<html lang=\"en\">")
+            appendLine("<html lang=\"${text.locale.code}\">")
             headComponent.appendHomeHead(this, page.metadata, personalInfo)
             appendLine("<body>")
-            appendLine("    <a class=\"skip-link\" href=\"#main\">Skip to content</a>")
-            HeaderComponent.appendHomeHeader(this, personalInfo)
+            appendLine("    <a class=\"skip-link\" href=\"#main\">${text.skipToContent}</a>")
+            HeaderComponent.appendHomeHeader(this, personalInfo, text)
             appendLine("    <main id=\"main\">")
-            HeroSectionComponent.append(this, personalInfo)
-            SkillsOverviewComponent.append(this)
-            BigProjectsComponent.append(this, site.personalProjects)
-            ProjectsSectionComponent.append(this, site.personalProjects)
-            AboutSectionComponent.append(this, personalInfo, site.workExperience)
-            SkillsSectionComponent.append(this, site.skills)
-            EducationSectionComponent.append(this, site.education, site.languages)
-            ContactSectionComponent.append(this, personalInfo)
-            QuoteSectionComponent.append(this, personalInfo)
+            HeroSectionComponent.append(this, personalInfo, text)
+            SkillsOverviewComponent.append(this, text)
+            BigProjectsComponent.append(this, site.personalProjects, text)
+            ProjectsSectionComponent.append(this, site.personalProjects, text)
+            AboutSectionComponent.append(this, personalInfo, site.workExperience, text)
+            SkillsSectionComponent.append(this, site.skills, text)
+            EducationSectionComponent.append(this, site.education, site.languages, text)
+            ContactSectionComponent.append(this, personalInfo, text)
+            QuoteSectionComponent.append(this, personalInfo, text)
             appendLine("    </main>")
-            FooterComponent.append(this, personalInfo)
-            CompanionComponent.append(this, personalInfo, withWelcome = true)
+            FooterComponent.append(this, personalInfo, text)
+            CompanionComponent.append(this, personalInfo, withWelcome = true, text = text)
             appendLine("</body>")
             appendLine("</html>")
         }

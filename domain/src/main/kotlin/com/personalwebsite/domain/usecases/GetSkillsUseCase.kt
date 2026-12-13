@@ -1,5 +1,6 @@
 package com.personalwebsite.domain.usecases
 
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.entities.Skill
 import com.personalwebsite.domain.repositories.SkillRepository
 
@@ -9,7 +10,7 @@ import com.personalwebsite.domain.repositories.SkillRepository
 class GetSkillsUseCase(
     private val skillRepository: SkillRepository,
 ) {
-    suspend operator fun invoke(): List<Skill> {
-        return skillRepository.getSkills()
+    suspend operator fun invoke(locale: SiteLocale = SiteLocale.EN): List<Skill> {
+        return skillRepository.getSkills(locale)
     }
 }

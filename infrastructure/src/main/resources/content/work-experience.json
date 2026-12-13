@@ -1,65 +1,78 @@
 [
   {
-    "company": "Check24 Vergleich GmbH",
-    "position": "Senior Android Engineer",
-    "location": "Munich, Germany",
-    "period": "Sep 2022 \u2013 Present",
+    "company": "Independent / Freelance",
+    "position": "Senior Software Engineer",
+    "location": "Augsburg, Germany",
+    "period": "Sep 2026 – Present",
     "responsibilities": [
-      "Developed loan comparison features using Kotlin, Jetpack Compose, MVVM/MVI, and Dagger.",
-      "Refactored a large legacy codebase into a scalable multi-module architecture with full test coverage.",
-      "Built integration layers for Spring Boot microservices and REST APIs.",
-      "Delivered a cross-platform automation framework using Appium, Selenium, and Java.",
-      "Contributed to iOS features using Swift, UIKit, and SwiftUI.",
-      "Maintained CI/CD systems across Docker, Kubernetes, Jenkins, and GitHub Actions.",
-      "Collaborated in Agile teams on architecture, planning, and code reviews."
+      "Built and released AlaBal end to end, a location-aware reminders app live on Google Play and the App Store: Kotlin Multiplatform shared logic, Jetpack Compose and SwiftUI UIs, Core Location region monitoring, XCTest and XCUITest. Handled iOS signing, App Store Connect, and Apple review.",
+      "Built the AlaBal backend and tooling: Firebase (Auth, Firestore, FCM, Crashlytics), TypeScript Cloud Functions, emulator-tested security rules, a React/TypeScript admin panel, and GitHub Actions CI and deployment.",
+      "Built the Eldaem Android client from scratch (19 Gradle modules, Kotlin, Jetpack Compose, Hilt, Navigation 3, Firebase, MockK) and developed and refactored its web app in React, TypeScript, Vite, Tailwind CSS, and Firebase.",
+      "Built and maintain the personal website as a Kotlin backend with Ktor and Koin (Clean Architecture, four modules, server-rendered HTML), with snapshot tests, ktlint, and GitHub Actions deploying to Cloud Run and Firebase Hosting."
+    ]
+  },
+  {
+    "company": "CHECK24 Vergleichsportal Finanzen GmbH",
+    "position": "Senior Software Engineer (Android)",
+    "location": "Munich, Germany",
+    "period": "Sep 2022 – Aug 2026",
+    "responsibilities": [
+      "Led the extraction of a large reusable module from the main app module, with an api/impl split, so several other teams could reuse it inside their own modules. Shrank the main module, cut build times by 30%, and enabled parallel development, migrating incrementally while the app kept shipping.",
+      "Built POCs and wrote RFCs and architecture documentation so the team could test new ideas before building them; defined mobile API contracts with product, QA, and backend engineers, contributed small backend tasks in Spring Boot, and supported teammates through code review.",
+      "Developed high-traffic loan comparison features in Kotlin, Jetpack Compose, MVI, Coroutines, and Flow, and built iOS features in SwiftUI.",
+      "Created a cross-platform UI automation project in Appium and Selenium with 30 scenarios on Android and iOS, and increased unit test coverage (JUnit, MockK, Espresso).",
+      "Reduced CI time with build caching and test sharding across the Jenkins, Docker, and Kubernetes pipeline.",
+      "Ran feature toggles and A/B tests on Firebase Remote Config; used Crashlytics and Firebase Analytics to monitor app health and guide decisions.",
+      "Introduced AI-assisted workflows (Cursor, Claude Code, GitHub Copilot) for implementation and internal tooling, including AI-generated test cases reviewed manually and an AI review pass before each PR."
     ]
   },
   {
     "company": "Evntoo",
     "position": "Senior Android Engineer",
     "location": "Cairo, Egypt",
-    "period": "Dec 2020 \u2013 Sep 2022",
+    "period": "Dec 2020 – Sep 2022",
     "responsibilities": [
-      "Developed User & Provider apps using Kotlin, MVVM, Room, RxKotlin, and Firebase.",
-      "Implemented payment gateways, encrypted storage, and location-based features.",
-      "Built automated CI/CD pipelines using Jenkins and Docker.",
-      "Improved reliability through unit and UI test coverage."
+      "Developed customer and provider applications using Kotlin, MVVM, Room, RxKotlin, and Firebase, with REST API integrations.",
+      "Built POCs and demos for new product ideas to validate them before full development.",
+      "Implemented Google Play Billing, payment gateways, encrypted local storage, and location-based features.",
+      "Built CI/CD pipelines with Jenkins and Docker; mentored engineers and supported the team through code review."
     ]
   },
   {
     "company": "Julfar Consultancy Services",
     "position": "Senior Android Engineer",
     "location": "Cairo, Egypt",
-    "period": "Feb 2019 \u2013 Dec 2020",
+    "period": "Feb 2019 – Dec 2020",
     "responsibilities": [
-      "Built enterprise and government apps using Kotlin, Room, Coroutines, SAP, and REST APIs.",
-      "Implemented MVI architecture, QR scanning, live chat, and Firebase modules.",
-      "Optimized performance for low-end devices and ensured secure API communication.",
-      "Delivered high-quality releases with JUnit, Mockito, and Espresso tests."
+      "Built enterprise and government Android applications, including mRAK (Google Play, 50,000+ installs), with Kotlin, MVI, Room, Coroutines, SAP integration, and REST APIs.",
+      "Implemented QR scanning, live chat, and Firebase modules, optimized performance for low-end devices, and added automated tests with JUnit, Mockito, and Espresso."
     ]
   },
   {
     "company": "Felucca",
-    "position": "Co-Founder / Part-Time Android Engineer",
+    "position": "Co-Founder (part-time side venture)",
     "location": "Cairo, Egypt",
-    "period": "Jan 2017 \u2013 Mar 2023",
+    "period": "Jan 2017 – Mar 2023",
     "responsibilities": [
-      "Developed consumer apps, including GreenHub (Kotlin, Firebase, Jetpack) and FocusMusic (Java, MediaPlayer).",
-      "Built REST API integrations and secure local storage.",
-      "Created local CI pipelines with Docker for testing and builds."
+      "Built consumer products from zero, including GreenHub (Kotlin, Firebase, Jetpack) and FocusMusic (Java, MediaPlayer), with REST API integrations and Docker-based local CI pipelines."
     ]
   },
   {
-    "company": "Mawared / Xpress Integration / SpotEG / Freelancer",
-    "position": "Android Developer",
+    "company": "Mawared Company, Xpress Integration, and SpotEG",
+    "position": "Android Engineer",
     "location": "Egypt",
-    "period": "2014 \u2013 2019",
+    "period": "2016 – 2019",
     "responsibilities": [
-      "Delivered 15+ Android apps for HR, attendance, and enterprise systems using Java/Kotlin.",
-      "Built SPL Fantasy (fantasy football app \u2013 Kotlin, MVVM) and Fingerprint Attendance App (hardware SDKs, ZKteco).",
-      "Developed reusable Android libraries including a custom calendar component.",
-      "Worked with Retrofit, Maps SDK, POS printer integrations, and embedded hardware.",
-      "Implemented robust API integrations, testing practices, and performance optimization."
+      "Delivered Android solutions in Java and Kotlin for HR, attendance, maps, POS printers, and embedded hardware, and built reusable Android libraries."
+    ]
+  },
+  {
+    "company": "Freelance / Self-Employed",
+    "position": "Android Engineer",
+    "location": "Egypt",
+    "period": "2014 – 2016",
+    "responsibilities": [
+      "Built and released Android applications, including SPL Fantasy and a fingerprint attendance solution using ZKTeco hardware SDKs."
     ]
   }
 ]

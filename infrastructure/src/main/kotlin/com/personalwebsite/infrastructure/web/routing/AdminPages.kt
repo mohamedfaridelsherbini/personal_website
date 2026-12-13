@@ -479,7 +479,7 @@ internal fun HTML.contentPage(
     }
     section("admin-card") {
         h2 { +"Upload résumé" }
-        p("admin-meta") { +"Replaces $resumePath" }
+        p("admin-meta") { +"Replaces the English CV only, stored at $resumePath" }
         form {
             action = "/admin/resume"
             method = FormMethod.post

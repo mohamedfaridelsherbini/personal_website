@@ -1,0 +1,114 @@
+[
+  {
+    "category": "Sprachen",
+    "items": [
+      "Kotlin",
+      "Java",
+      "TypeScript",
+      "Swift",
+      "SQL"
+    ]
+  },
+  {
+    "category": "Backend & APIs",
+    "items": [
+      "Ktor",
+      "Spring Boot",
+      "REST-API-Design",
+      "API-Contracts",
+      "PostgreSQL",
+      "Firebase (Auth, Firestore, Cloud Functions, FCM)",
+      "OAuth/tokenbasierte Authentifizierung"
+    ]
+  },
+  {
+    "category": "Mobile",
+    "items": [
+      "Android SDK",
+      "Jetpack Compose",
+      "Kotlin Multiplatform",
+      "SwiftUI",
+      "Coroutines",
+      "Flow",
+      "Room",
+      "Retrofit",
+      "WorkManager",
+      "Google Play Billing"
+    ]
+  },
+  {
+    "category": "Web",
+    "items": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Serverseitiges HTML (kotlinx.html)"
+    ]
+  },
+  {
+    "category": "Architektur",
+    "items": [
+      "Clean Architecture",
+      "Multi-Modul (api/impl)",
+      "MVVM",
+      "MVI",
+      "MVP",
+      "SOLID",
+      "Hilt",
+      "Dagger 2",
+      "Koin",
+      "Gradle Kotlin DSL",
+      "Convention Plugins"
+    ]
+  },
+  {
+    "category": "Cloud & DevOps",
+    "items": [
+      "GitHub Actions",
+      "Jenkins",
+      "Docker",
+      "Kubernetes",
+      "Google Cloud Run",
+      "Firebase Hosting",
+      "Git"
+    ]
+  },
+  {
+    "category": "Testing",
+    "items": [
+      "JUnit",
+      "MockK",
+      "Mockito",
+      "Robolectric",
+      "Espresso",
+      "XCTest",
+      "XCUITest",
+      "Snapshot-Tests",
+      "Appium",
+      "Selenium"
+    ]
+  },
+  {
+    "category": "Prototyping & KI-gestützte Entwicklung",
+    "items": [
+      "POCs und Demos",
+      "pen.dev (Design-to-Code)",
+      "Claude Code",
+      "Cursor",
+      "GitHub Copilot",
+      "KI-generierte Testfälle mit manueller Prüfung"
+    ]
+  },
+  {
+    "category": "Arbeitsweise",
+    "items": [
+      "Scrum",
+      "Kanban",
+      "Jira",
+      "Code Reviews",
+      "RFCs und Architekturdokumentation",
+      "Incident- und Release-Prozesse"
+    ]
+  }
+]

@@ -14,6 +14,8 @@ data class PageMetadata(
     val ogType: String = "website",
     val publishedTime: String? = null,
     val structuredDataJsonLd: String? = null,
+    val alternates: List<Pair<String, String>> = emptyList(),
+    val ogLocale: String = "en_US",
 )
 
 /**

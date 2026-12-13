@@ -1,0 +1,49 @@
+{
+  "alabal": {
+    "category": "Mobile App",
+    "role": "Alleinentwickler",
+    "description": "Standortbasierte Erinnerungen für Android und iOS. Eigenständig von Anfang bis Ende: KMP-Logik, Compose + SwiftUI, Firebase/TypeScript-Backend, React-Admin-Panel, CI/CD, Veröffentlichung in beiden Stores.",
+    "highlights": [
+      "Entwicklung und Veröffentlichung von AlaBal, einer standortbasierten Erinnerungs-App, live bei Google Play und im App Store: gemeinsame Logik mit Kotlin Multiplatform, UIs in Jetpack Compose und SwiftUI, Core Location Region Monitoring, XCTest und XCUITest. iOS-Signierung, App Store Connect und Apple-Review selbst durchgeführt.",
+      "Aufbau des AlaBal-Backends und der Tools: Firebase (Auth, Firestore, FCM, Crashlytics), TypeScript Cloud Functions, im Emulator getestete Security Rules, ein React/TypeScript-Admin-Panel sowie CI und Deployment mit GitHub Actions."
+    ]
+  },
+  "eldaem": {
+    "category": "Mobile & Web App",
+    "description": "Android-Client von Grund auf in 19 Gradle-Modulen (Compose, Hilt, Navigation 3, Firebase, MockK) sowie die Web-App in React/TypeScript."
+  },
+  "check24-module-extraction": {
+    "name": "CHECK24 Modul-Auslagerung",
+    "category": "Fallstudie",
+    "role": "Leitung der Auslagerung",
+    "description": "Wie wir ein großes wiederverwendbares Modul aus dem Haupt-App-Modul ausgelagert, die Build-Zeiten um 30 % gesenkt und parallele Entwicklung ermöglicht haben, ohne Releases zu stoppen.",
+    "diagram": "Haupt-App-Modul ──▶ feature:api ◀── Module anderer Teams\n       │                 ▲\n       └ Verdrahtung ─▶ feature:impl",
+    "sections": [
+      {
+        "heading": "Ausgangslage",
+        "body": "Das Haupt-App-Modul war zu groß geworden und die Builds waren langsam. Andere Teams brauchten dieselbe Funktion, konnten sie aus diesem Modul heraus aber nicht wiederverwenden."
+      },
+      {
+        "heading": "Rahmenbedingungen",
+        "body": "Die App musste weiter ausgeliefert werden, und mehrere Teams arbeiteten in derselben Codebasis. Ein kompletter Neubau in einem Schritt kam nicht infrage."
+      },
+      {
+        "heading": "Entscheidung",
+        "body": "Trennung des Moduls in api und impl, sodass Nutzer nur von der API abhängen, und schrittweise Umstellung darauf."
+      },
+      {
+        "heading": "Abwägungen",
+        "body": "Mehr Module bedeuten mehr Gradle-Konfiguration und mehr Grenzen, die eingehalten werden müssen."
+      },
+      {
+        "heading": "Ergebnis",
+        "body": "Die Build-Zeiten sanken um 30 %, mehrere Teams nutzen das Modul wieder und können parallel entwickeln."
+      }
+    ]
+  },
+  "personal-website": {
+    "name": "Diese Website",
+    "category": "Open Source",
+    "description": "Läuft auf meinem eigenen Kotlin-Backend: Ktor + Koin, Clean Architecture in 4 Modulen, serverseitiges HTML, Snapshot-Tests, GitHub Actions nach Cloud Run."
+  }
+}

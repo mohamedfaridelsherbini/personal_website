@@ -7,6 +7,7 @@ import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
 import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.domain.entities.PersonalProject
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
@@ -31,8 +32,8 @@ class WebsiteService(
     private val logger = KotlinLogging.logger {}
     private val baseUrl = "https://www.mohamedfaridelsherbini.com"
 
-    override suspend fun renderHome(): String {
-        val cacheKey = "GET:/"
+    override suspend fun renderHome(locale: SiteLocale): String {
+        val cacheKey = "GET:${locale.pathPrefix}/"
         renderCache.peek(cacheKey)?.let {
             logger.debug { "Serving cached home page" }
             return it
@@ -42,12 +43,12 @@ class WebsiteService(
 
         return try {
             renderCache.getOrPut(cacheKey) {
-                val personalInfo = getPersonalInfoUseCase()
-                val skills = getSkillsUseCase()
-                val workExperience = getWorkExperienceUseCase()
-                val personalProjects = getPersonalProjectsUseCase()
-                val languages = getLanguagesUseCase()
-                val education = getEducationUseCase()
+                val personalInfo = getPersonalInfoUseCase(locale)
+                val skills = getSkillsUseCase(locale)
+                val workExperience = getWorkExperienceUseCase(locale)
+                val personalProjects = getPersonalProjectsUseCase(locale)
+                val languages = getLanguagesUseCase(locale)
+                val education = getEducationUseCase(locale)
 
                 logger.debug {
                     "Loaded ${skills.size} skill categories, ${workExperience.size} work experiences, ${personalProjects.size} projects"
@@ -61,9 +62,10 @@ class WebsiteService(
                         personalProjects = personalProjects,
                         languages = languages,
                         education = education,
+                        locale = locale,
                     )
 
-                val metadata = buildHomeMetadata(personalInfo)
+                val metadata = buildHomeMetadata(personalInfo, locale)
                 websiteView.render(PageModel.Home(metadata = metadata, site = viewModel))
             }
         } catch (e: Exception) {
@@ -72,8 +74,11 @@ class WebsiteService(
         }
     }
 
-    override suspend fun renderProject(slug: String): String {
-        val cacheKey = "GET:/projects/$slug"
+    override suspend fun renderProject(
+        slug: String,
+        locale: SiteLocale,
+    ): String {
+        val cacheKey = "GET:${locale.pathPrefix}/projects/$slug"
         renderCache.peek(cacheKey)?.let {
             logger.debug { "Serving cached project page for $slug" }
             return it
@@ -81,15 +86,15 @@ class WebsiteService(
 
         logger.info { "Cache miss for project detail $slug, generating HTML" }
 
-        val personalInfo = getPersonalInfoUseCase()
+        val personalInfo = getPersonalInfoUseCase(locale)
 
         return try {
             renderCache.getOrPut(cacheKey) {
-                val skills = getSkillsUseCase()
-                val workExperience = getWorkExperienceUseCase()
-                val personalProjects = getPersonalProjectsUseCase()
-                val languages = getLanguagesUseCase()
-                val education = getEducationUseCase()
+                val skills = getSkillsUseCase(locale)
+                val workExperience = getWorkExperienceUseCase(locale)
+                val personalProjects = getPersonalProjectsUseCase(locale)
+                val languages = getLanguagesUseCase(locale)
+                val education = getEducationUseCase(locale)
 
                 val project =
                     personalProjects.find { it.slug == slug }
@@ -103,9 +108,10 @@ class WebsiteService(
                         personalProjects = personalProjects,
                         languages = languages,
                         education = education,
+                        locale = locale,
                     )
 
-                val metadata = buildProjectMetadata(personalInfo.name, project)
+                val metadata = buildProjectMetadata(personalInfo.name, project, locale)
                 websiteView.render(
                     PageModel.Project(
                         project = project,
@@ -122,29 +128,42 @@ class WebsiteService(
 
     override fun renderError(message: String) = websiteView.renderError(message)
 
-    private fun buildHomeMetadata(personalInfo: PersonalInfo): PageMetadata {
+    private fun buildHomeMetadata(
+        personalInfo: PersonalInfo,
+        locale: SiteLocale,
+    ): PageMetadata {
         val metaDescription =
-            "Senior Android Engineer in Augsburg building Android and Kotlin Multiplatform apps, test automation and delivery " +
-                "pipelines across Europe and MENA. 8+ years of reliable mobile work."
+            when (locale) {
+                SiteLocale.EN ->
+                    "Senior Software Engineer in Augsburg with 10+ years in Kotlin. Android and Kotlin Multiplatform apps " +
+                        "and Kotlin backend services, from prototype to production."
+                SiteLocale.DE ->
+                    "Senior Software Engineer in Augsburg mit über 10 Jahren Kotlin-Erfahrung. Android- und " +
+                        "Kotlin-Multiplatform-Apps und Kotlin-Backend-Services, vom Prototyp bis zum Produktivbetrieb."
+            }
         val socialImageUrl = "$baseUrl/static/images/profile-social.jpg"
-        val jsonLd = createPersonSchema(personalInfo, baseUrl, socialImageUrl, metaDescription)
+        val canonical = pageUrl(locale, "/")
 
         return PageMetadata(
-            title = "${personalInfo.name} - ${personalInfo.title}",
+            title = "${personalInfo.name} · ${personalInfo.title} (Kotlin, Android, KMP)",
             description = metaDescription,
-            canonicalUrl = "$baseUrl/",
+            canonicalUrl = canonical,
             socialImageUrl = socialImageUrl,
             ogType = "website",
             publishedTime = "2025-11-02T00:00:00+01:00",
-            structuredDataJsonLd = jsonLd,
+            structuredDataJsonLd = createPersonSchema(personalInfo, baseUrl, socialImageUrl, metaDescription),
+            alternates = alternates("/"),
+            ogLocale = ogLocale(locale),
         )
     }
 
     private fun buildProjectMetadata(
         authorName: String,
         project: PersonalProject,
+        locale: SiteLocale,
     ): PageMetadata {
-        val canonical = "$baseUrl/projects/${project.slug}"
+        val path = "/projects/${project.slug}"
+        val canonical = pageUrl(locale, path)
         return PageMetadata(
             title = "${project.name} – $authorName",
             description = project.summary,
@@ -152,8 +171,20 @@ class WebsiteService(
             socialImageUrl = "$baseUrl/static/images/profile-social.jpg",
             ogType = "article",
             structuredDataJsonLd = createProjectSchema(project, canonical, authorName),
+            alternates = alternates(path),
+            ogLocale = ogLocale(locale),
         )
     }
+
+    private fun pageUrl(
+        locale: SiteLocale,
+        path: String,
+    ): String = "$baseUrl${locale.pathPrefix}$path"
+
+    private fun alternates(path: String): List<Pair<String, String>> =
+        SiteLocale.entries.map { it.code to pageUrl(it, path) } + ("x-default" to pageUrl(SiteLocale.EN, path))
+
+    private fun ogLocale(locale: SiteLocale): String = if (locale == SiteLocale.DE) "de_DE" else "en_US"
 
     private fun createPersonSchema(
         personalInfo: PersonalInfo,

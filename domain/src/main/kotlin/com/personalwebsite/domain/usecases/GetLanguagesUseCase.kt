@@ -1,6 +1,7 @@
 package com.personalwebsite.domain.usecases
 
 import com.personalwebsite.domain.entities.Language
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.repositories.LanguageRepository
 
 /**
@@ -9,7 +10,7 @@ import com.personalwebsite.domain.repositories.LanguageRepository
 class GetLanguagesUseCase(
     private val languageRepository: LanguageRepository,
 ) {
-    suspend operator fun invoke(): List<Language> {
-        return languageRepository.getLanguages()
+    suspend operator fun invoke(locale: SiteLocale = SiteLocale.EN): List<Language> {
+        return languageRepository.getLanguages(locale)
     }
 }

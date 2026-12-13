@@ -4,6 +4,7 @@ import com.personalwebsite.domain.entities.Education
 import com.personalwebsite.domain.entities.Language
 import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.domain.entities.PersonalProject
+import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.entities.Skill
 import com.personalwebsite.domain.entities.WorkExperience
 
@@ -18,4 +19,5 @@ data class WebsiteViewModel(
     val personalProjects: List<PersonalProject>,
     val languages: List<Language>,
     val education: List<Education>,
+    val locale: SiteLocale = SiteLocale.EN,
 )
