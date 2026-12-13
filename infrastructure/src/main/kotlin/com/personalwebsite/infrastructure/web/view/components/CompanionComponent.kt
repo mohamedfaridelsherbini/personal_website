@@ -26,7 +26,6 @@ object CompanionComponent {
             )
             builder.appendLine("                <h2 class=\"companion-welcome-title\">${text.welcomeTitle.escapeHtml()}</h2>")
             builder.appendLine("                <p class=\"companion-welcome-role\">${personalInfo.title.escapeHtml()}</p>")
-            builder.appendLine("                <p class=\"companion-welcome-copy\">${text.welcomeCopy.escapeHtml()}</p>")
             builder.appendLine(
                 "                <a class=\"ds-button ds-button--primary\" href=\"#big-projects\">${text.welcomeAction.escapeHtml()}</a>",
             )

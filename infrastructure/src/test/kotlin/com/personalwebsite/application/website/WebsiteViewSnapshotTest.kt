@@ -112,9 +112,16 @@ class WebsiteViewSnapshotTest {
                 "href=\"/de/projects/check24-module-extraction\"",
                 "hreflang=\"en\" href=\"https://www.mohamedfaridelsherbini.com/\"",
                 "hreflang=\"de\" href=\"https://www.mohamedfaridelsherbini.com/de/\"",
-                SiteText.CV_DE_PATH,
-                SiteText.CV_EN_PATH,
             ).forEach { assertTrue(html.contains(it), "$it should appear on the German home page") }
+        }
+
+    @Test
+    fun eachLanguageLinksOnlyItsOwnCv() =
+        runBlocking {
+            val english = websiteQueries.renderHome(SiteLocale.EN)
+            val german = websiteQueries.renderHome(SiteLocale.DE)
+            assertTrue(english.contains(SiteText.CV_EN_PATH) && !english.contains(SiteText.CV_DE_PATH), "English home")
+            assertTrue(german.contains(SiteText.CV_DE_PATH) && !german.contains(SiteText.CV_EN_PATH), "German home")
         }
 
     @Test
