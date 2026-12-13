@@ -8,7 +8,6 @@ import com.personalwebsite.infrastructure.web.view.components.HeaderComponent
 import com.personalwebsite.infrastructure.web.view.components.PageHeadComponent
 import com.personalwebsite.infrastructure.web.view.components.ProjectHeroComponent
 import com.personalwebsite.infrastructure.web.view.components.ProjectHighlightsComponent
-import com.personalwebsite.infrastructure.web.view.components.QuoteSectionComponent
 import com.personalwebsite.infrastructure.web.view.components.RelatedProjectsComponent
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
@@ -35,7 +34,6 @@ class ProjectPageRenderer(
             ProjectHighlightsComponent.append(this, page.project, text)
             CaseStudyComponent.append(this, page.project, text)
             RelatedProjectsComponent.append(this, relatedProjects, text)
-            QuoteSectionComponent.append(this, personalInfo, text)
             appendLine("    </main>")
             FooterComponent.append(this, personalInfo, text)
             CompanionComponent.append(this, personalInfo, withWelcome = false, text = text)

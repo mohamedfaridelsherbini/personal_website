@@ -60,6 +60,16 @@ class PageHeadComponent {
         builder.appendLine("</head>")
     }
 
+    fun appendLegalHead(
+        builder: StringBuilder,
+        metadata: PageMetadata,
+    ) {
+        builder.appendLine("<head>")
+        appendCommonHead(builder, metadata)
+        builder.appendLine("    <script src=\"/static/js/smooth-scroll.js\" defer></script>")
+        builder.appendLine("</head>")
+    }
+
     private fun appendCommonHead(
         builder: StringBuilder,
         metadata: PageMetadata,
@@ -87,6 +97,9 @@ class PageHeadComponent {
         }
         builder.appendLine("    <meta property=\"og:locale\" content=\"${metadata.ogLocale}\">")
         builder.appendLine("    <meta property=\"og:type\" content=\"${metadata.ogType}\">")
+        metadata.modifiedTime?.let {
+            builder.appendLine("    <meta property=\"article:modified_time\" content=\"$it\">")
+        }
         builder.appendLine("    <meta property=\"og:title\" content=\"${metadata.title}\">")
         builder.appendLine("    <meta property=\"og:description\" content=\"$encodedDescription\">")
         builder.appendLine("    <meta property=\"og:url\" content=\"${metadata.canonicalUrl}\">")

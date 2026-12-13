@@ -37,7 +37,11 @@
       },
       {
         "heading": "Ergebnis",
-        "body": "Die Build-Zeiten sanken um 30 %, mehrere Teams nutzen das Modul wieder und können parallel entwickeln."
+        "body": "Die Build-Zeiten sanken um 30 %, mehrere andere Teams haben das Modul übernommen und können parallel entwickeln."
+      },
+      {
+        "heading": "Was ich heute anders machen würde",
+        "body": "[ONE REAL LESSON, 2–3 SENTENCES]"
       }
     ]
   },
@@ -45,5 +49,26 @@
     "name": "Diese Website",
     "category": "Open Source",
     "description": "Läuft auf meinem eigenen Kotlin-Backend: Ktor + Koin, Clean Architecture in 4 Modulen, serverseitiges HTML, Snapshot-Tests, GitHub Actions nach Cloud Run."
+  },
+  "spl-fantasy": {
+    "category": "Sport / Fantasy",
+    "description": "Fantasy-Football-App für Android zur Saudi Pro League."
+  },
+  "greenhub": {
+    "category": "Social-App"
+  },
+  "focusmusic": {
+    "category": "Wellness"
+  },
+  "custom-calendar-library": {
+    "category": "Bibliothek",
+    "description": "Wiederverwendbare Kalender-Komponente für Android-Apps."
+  },
+  "fingerprint-attendance": {
+    "category": "Unternehmen"
+  },
+  "automation-framework": {
+    "category": "Automatisierung / DevOps",
+    "description": "Plattformübergreifendes Projekt zur UI-Testautomatisierung mit 30 Szenarien auf Android und iOS."
   }
 }

@@ -6,7 +6,7 @@ import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
- * Contact line plus email, profile cards and the CV button.
+ * Contact line plus email, profile cards and both CV buttons.
  */
 object ContactSectionComponent {
     fun append(
@@ -19,13 +19,16 @@ object ContactSectionComponent {
         builder.appendLine("                <h2 class=\"ds-h2 ds-h2--xl\">${text.contactTitle.escapeHtml()}</h2>")
         builder.appendLine("                <p class=\"contact-lead\">${text.contactLead.escapeHtml()}</p>")
         builder.appendLine("                <div class=\"link-card-grid\">")
-        card(builder, "Email", "mailto:${personalInfo.email}", text.emailDescription, personalInfo.email)
+        card(builder, text.emailLabel, "mailto:${personalInfo.email}", text.emailDescription, personalInfo.email)
         card(builder, "LinkedIn", personalInfo.linkedin, text.linkedinDescription, personalInfo.linkedin.removePrefix("https://"))
         card(builder, "GitHub", personalInfo.github, text.githubDescription, personalInfo.github.removePrefix("https://"))
         builder.appendLine("                </div>")
         builder.appendLine("                <div class=\"hero-intro-actions contact-cvs\">")
         builder.appendLine(
             "                    <a href=\"${text.cvPath}\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\">${text.cvLabel.escapeHtml()}</a>",
+        )
+        builder.appendLine(
+            "                    <a href=\"${text.otherCvPath}\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\"${text.otherCvAttributes}>${text.otherCvLabel.escapeHtml()}</a>",
         )
         builder.appendLine("                </div>")
         builder.appendLine("            </div>")
