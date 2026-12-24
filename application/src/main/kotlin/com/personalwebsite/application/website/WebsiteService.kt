@@ -200,7 +200,6 @@ class WebsiteService(
               \"jobTitle\": \"${personalInfo.title}\",
               \"description\": \"${description.replace("\"", "\\\\\"")}\",
               \"email\": \"mailto:${personalInfo.email}\",
-              \"telephone\": \"${personalInfo.phone}\",
               \"url\": \"$baseUrl\",
               \"image\": \"$socialImageUrl\",
               \"sameAs\": [
