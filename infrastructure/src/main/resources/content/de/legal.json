@@ -1,0 +1,63 @@
+{
+  "imprint": {
+    "title": "Impressum",
+    "description": "Anbieterkennzeichnung dieser Website.",
+    "sections": [
+      {
+        "heading": "Angaben gemäß § 5 DDG",
+        "body": "[FULL NAME]\n[STREET AND NUMBER]\n[POSTCODE] Augsburg\nDeutschland"
+      },
+      {
+        "heading": "Kontakt",
+        "body": "E-Mail: [EMAIL]"
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "description": "Wie diese Website mit Daten von Besuchern umgeht.",
+    "notice": "Entwurf. Dieser Text ist noch nicht rechtlich geprüft.",
+    "sections": [
+      {
+        "heading": "Verantwortlich",
+        "body": "[FULL NAME]\n[STREET AND NUMBER]\n[POSTCODE] Augsburg\nDeutschland\nE-Mail: [EMAIL]"
+      },
+      {
+        "heading": "Kurz gesagt",
+        "body": "Diese Website hat keine Analyse-Tools, keine Werbung und kein Kontaktformular. Sie setzt für Besucher keine Cookies. Um die Seiten auszuliefern, nutzt sie Google Cloud, Firebase, Cloudflare und Google Fonts."
+      },
+      {
+        "heading": "Hosting und Server-Logs",
+        "body": "Die Website läuft auf Google Cloud Run in Frankfurt (europe-west3) und wird über Firebase Hosting ausgeliefert. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.\n\nWenn du eine Seite öffnest, erfassen die Server deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, deinen Browser und dein Betriebssystem sowie die Seite, von der du kommst. Das ist nötig, um die Website auszuliefern, Fehler zu finden und Missbrauch abzuwehren. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).\n\nDie Anfrage-Logs von Cloud Run werden nach 30 Tagen gelöscht. Firebase Hosting speichert eigene Daten zu IP-Adressen für den von Google festgelegten Zeitraum."
+      },
+      {
+        "heading": "Cloudflare",
+        "body": "Alle Anfragen laufen über Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Cloudflare stellt den Namensdienst der Domain bereit, schützt die Website und liefert sie aus. Dabei verarbeitet Cloudflare deine IP-Adresse und die Angaben zu deiner Anfrage. Außerdem verbirgt Cloudflare die E-Mail-Adressen auf den Seiten mit einem kleinen Skript vor automatischem Auslesen. Schlägt eine Verbindung fehl, kann dein Browser Cloudflare einen Fehlerbericht senden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO."
+      },
+      {
+        "heading": "Google Fonts",
+        "body": "Die Seiten laden ihre Schriftarten von Servern von Google (fonts.googleapis.com und fonts.gstatic.com). Dein Browser verbindet sich dabei mit Google, und Google erhält deine IP-Adresse. Anbieter ist Google Ireland Limited. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO."
+      },
+      {
+        "heading": "Speicherung im Browser",
+        "body": "Die Startseite legt einen Eintrag im Sitzungsspeicher (Session Storage) deines Browsers ab, damit die Begrüßung nur einmal erscheint. Er enthält keine personenbezogenen Daten, wird nirgendwohin gesendet und verschwindet, wenn du den Tab schließt."
+      },
+      {
+        "heading": "E-Mail",
+        "body": "Wenn du mir schreibst, verarbeite ich deine Adresse und deine Nachricht, um dir zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Ich lösche sie, wenn ich sie nicht mehr brauche, außer das Gesetz schreibt eine Aufbewahrung vor."
+      },
+      {
+        "heading": "Links zu anderen Websites",
+        "body": "Die Website verlinkt unter anderem auf LinkedIn, GitHub, Google Play und den App Store. Erst wenn du klickst, werden Daten dorthin übertragen. Dort gelten deren Datenschutzerklärungen."
+      },
+      {
+        "heading": "Übermittlung in Länder außerhalb der EU",
+        "body": "Google und Cloudflare können Daten in den USA verarbeiten. Beide nehmen am EU-US Data Privacy Framework teil."
+      },
+      {
+        "heading": "Deine Rechte",
+        "body": "Du kannst Auskunft über deine Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung und die Herausgabe in einem übertragbaren Format (Art. 15 bis 20 DSGVO). Du kannst einer Verarbeitung widersprechen, die auf berechtigten Interessen beruht (Art. 21 DSGVO). Du kannst dich auch bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA) in Ansbach."
+      }
+    ]
+  }
+}

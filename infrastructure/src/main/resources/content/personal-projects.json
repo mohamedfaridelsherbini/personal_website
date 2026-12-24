@@ -68,7 +68,11 @@
       },
       {
         "heading": "Outcome",
-        "body": "Build times dropped by 30%, several teams reuse the module, and they can develop in parallel."
+        "body": "Build times dropped by 30%, several other teams reused the module, and they can develop in parallel."
+      },
+      {
+        "heading": "What I'd do differently",
+        "body": "[ONE REAL LESSON, 2–3 SENTENCES]"
       }
     ],
     "diagram": "main app module ──▶ feature:api ◀── other teams' modules\n       │                 ▲\n       └──── wiring ──▶ feature:impl"
@@ -126,24 +130,6 @@
     "category": "Enterprise",
     "role": "Android Engineer",
     "timeline": "2014 – 2016"
-  },
-  {
-    "name": "Little",
-    "description": "Consumer Android app built at Felucca Studio for everyday utility and engagement.",
-    "techStack": "Android • Kotlin • Firebase",
-    "slug": "little",
-    "category": "Consumer App",
-    "role": "Android Engineer",
-    "timeline": "2017 – 2023"
-  },
-  {
-    "name": "Eleven",
-    "description": "Consumer Android app from Felucca Studio.",
-    "techStack": "Android • Kotlin • Firebase",
-    "slug": "eleven",
-    "category": "Consumer App",
-    "role": "Android Engineer",
-    "timeline": "2017 – 2023"
   },
   {
     "name": "Automation Framework",
