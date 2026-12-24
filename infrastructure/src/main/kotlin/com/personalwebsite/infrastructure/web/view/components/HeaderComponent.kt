@@ -59,7 +59,7 @@ object HeaderComponent {
         builder.appendLine("    <header>")
         builder.appendLine("        <div class=\"header-left\">")
         builder.appendLine(
-            "            <img src=\"/static/images/profile-social.jpg\" alt=\"Portrait of ${personalInfo.name}\" class=\"logo-badge\" loading=\"lazy\" decoding=\"async\">",
+            "            <img src=\"/static/images/profile-avatar.jpg\" alt=\"Portrait of ${personalInfo.name}\" class=\"logo-badge\" width=\"40\" height=\"40\" loading=\"lazy\" decoding=\"async\">",
         )
         builder.appendLine("            <h2 class=\"header-title\">${personalInfo.name}</h2>")
         builder.appendLine("        </div>")
