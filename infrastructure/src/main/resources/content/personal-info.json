@@ -3,7 +3,7 @@
   "title": "Senior Software Engineer",
   "summary": "I'm a Senior Software Engineer with 10+ years building products in Kotlin and Java. My core is Android and mobile architecture; I also build backend services in Ktor, have worked on backend tasks in Spring Boot, and build web apps in React and TypeScript.\n\nFrom 2022 to 2026 I worked at CHECK24 on high-traffic loan comparison features. There I led the extraction of a large module that several other teams then reused, and build times dropped by 30%. I have worked independently since September 2026. I built AlaBal, a Kotlin Multiplatform app on both stores, and the Eldaem Android app.\n\nBefore a team commits to an idea, I build a POC or demo and write an RFC for the big decisions. I use Claude Code, Cursor and pen.dev to get to a working prototype early, and I review what they produce.\n\nI live in Augsburg and can work in Germany without sponsorship. German: A2, B1 target 2027.",
   "location": "Augsburg, Bavaria, Germany",
-  "phone": "+49 172 6079066",
+  "phone": "",
   "email": "m.farid.shawky@gmail.com",
   "linkedin": "https://linkedin.com/in/mofaridelsherbini",
   "github": "https://github.com/mohamedfaridelsherbini"

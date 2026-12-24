@@ -241,7 +241,6 @@ class WebsiteService(
               "jobTitle": ${personalInfo.title.toJsonString()},
               "description": ${description.toJsonString()},
               "email": ${"mailto:${personalInfo.email}".toJsonString()},
-              "telephone": ${personalInfo.phone.toJsonString()},
               "url": ${baseUrl.toJsonString()},
               "image": ${socialImageUrl.toJsonString()},
               "sameAs": [

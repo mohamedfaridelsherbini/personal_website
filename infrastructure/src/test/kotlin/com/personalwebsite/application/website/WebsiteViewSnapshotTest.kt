@@ -188,6 +188,15 @@ class WebsiteViewSnapshotTest {
     }
 
     @Test
+    fun noPageCarriesAPhoneNumber() =
+        runBlocking {
+            SiteLocale.entries.forEach { locale ->
+                val html = websiteQueries.renderHome(locale)
+                assertTrue("telephone" !in html && "tel:" !in html)
+            }
+        }
+
+    @Test
     fun bothCvFilesAreBundled() {
         listOf(SiteText.CV_EN_PATH, SiteText.CV_DE_PATH).forEach { path ->
             // The test runs in `infrastructure/`; the files ship with the `bootstrap` resources.
