@@ -2,7 +2,7 @@
 
 Source of [mohamedfaridelsherbini.com](https://www.mohamedfaridelsherbini.com), the portfolio of **Mohamed ElSherbini**. It is a Kotlin and Ktor app that renders HTML on the server, in English and German, from JSON content files. It runs on Cloud Run behind Firebase Hosting.
 
-The repository is public. Keep secrets in GitHub Actions or Google Cloud, never in the code.
+The repository is public. Keep secrets in Google Cloud, never in the code.
 
 ## What is inside
 
@@ -10,7 +10,7 @@ The repository is public. Keep secrets in GitHub Actions or Google Cloud, never 
 - English pages at `/`, German pages at `/de/`
 - Content in `infrastructure/src/main/resources/content/`, German text in its `de/` folder
 - Snapshot tests for the rendered HTML, plus ktlint
-- Automatic deploys from `main` with GitHub Actions
+- Automatic deploys from `main` with Jenkins
 
 ## Quick start
 
@@ -39,27 +39,12 @@ The repository is public. Keep secrets in GitHub Actions or Google Cloud, never 
 
 ## Deployment
 
-1. **CI** (`.github/workflows/ci.yml`) runs ktlint, tests and a `shadowJar` build on every push and pull request to `main`.
-2. **Deploy** (`.github/workflows/deploy-cloud-run.yml`) runs after CI passes on `main`. It runs `gcloud run deploy --source .`, then `firebase deploy --only hosting`.
-3. **Manual deploy**, for emergencies or the first run:
-   ```bash
-   gcloud run deploy personal-website --source . --project personal-website-d0cd0 --region europe-west3 --allow-unauthenticated
-   firebase deploy --only hosting --project personal-website-d0cd0
-   ```
+Jenkins runs ktlint, tests and a `shadowJar` build on `main`, then deploys to Cloud Run and Firebase Hosting. The rules are in [ci/](ci/README.md).
 
-The old DigitalOcean files (`.deploy.sh`, `docker-compose.yml`, `.do/app.yaml`) are no longer used by CI. They stay as a fallback.
-
-## GitHub Actions secrets
-
-Set these in Settings → Environments → `Deploy info`:
-
-- `GCP_SA_KEY`: JSON key of the `gh-deployer` service account
-- `GCP_PROJECT_ID`: `personal-website-d0cd0`
-- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_GOOGLE_EMAIL`, `SESSION_SECRET`: Google sign-in for `/admin`
 
 ## Tech stack
 
-Kotlin, Ktor, Koin, Gradle, ktlint, Docker, GitHub Actions. The admin pages use `kotlinx.html`.
+Kotlin, Ktor, Koin, Gradle, ktlint, Docker, Jenkins. The admin pages use `kotlinx.html`.
 
 ## Contributing
 
