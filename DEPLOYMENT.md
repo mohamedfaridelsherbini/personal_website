@@ -1,3 +1,5 @@
+> **Now deployed by Jenkins** (see `ci/`). The GitHub Actions workflows were removed; the steps below about them are history.
+
 # Deployment Guide
 
 Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). GitHub Actions deploys `main` after CI passes. The old DigitalOcean path is described at the end.
