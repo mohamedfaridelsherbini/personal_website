@@ -35,7 +35,6 @@ fun Application.registerRoutes(
         staticResources("/static", "static")
         homeRoutes(websiteQueries)
         projectRoutes(websiteQueries)
-        legalRoutes(websiteQueries)
         sitemapRoutes(
             getPersonalProjectsUseCase = getPersonalProjectsUseCase,
             siteBaseUrl = siteBaseUrl,

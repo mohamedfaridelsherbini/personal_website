@@ -24,8 +24,6 @@ data class SiteText(
     /** Link to the other language's CV, written in that language. */
     val otherCvLabel: String,
     val emailLabel: String,
-    val imprintLabel: String,
-    val privacyLabel: String,
     val emailMe: String,
     val proofLabel: String,
     val proof: List<Pair<String, String>>,
@@ -105,8 +103,6 @@ data class SiteText(
                 cvShortLabel = "CV",
                 otherCvLabel = "Lebenslauf (DE)",
                 emailLabel = "Email",
-                imprintLabel = "Imprint",
-                privacyLabel = "Privacy",
                 emailMe = "Email me",
                 proofLabel = "Key facts",
                 proof =
@@ -171,8 +167,6 @@ data class SiteText(
                 cvShortLabel = "Lebenslauf",
                 otherCvLabel = "CV (English)",
                 emailLabel = "E-Mail",
-                imprintLabel = "Impressum",
-                privacyLabel = "Datenschutz",
                 emailMe = "E-Mail schreiben",
                 proofLabel = "Eckdaten",
                 proof =

@@ -2,7 +2,6 @@
 
 package com.personalwebsite.infrastructure.web.view.components
 
-import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
@@ -27,15 +26,6 @@ object HeaderComponent {
         slug: String,
     ) {
         append(builder, personalInfo, text, homeLinks(text), navClass = "nav-panel is-static") { SiteText.of(it).projectPath(slug) }
-    }
-
-    fun appendLegalHeader(
-        builder: StringBuilder,
-        personalInfo: PersonalInfo,
-        text: SiteText,
-        document: LegalDocument,
-    ) {
-        append(builder, personalInfo, text, homeLinks(text), navClass = "nav-panel is-static") { document.path(it) }
     }
 
     private fun homeLinks(text: SiteText): List<Pair<String, String>> {

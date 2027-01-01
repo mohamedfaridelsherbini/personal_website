@@ -1,6 +1,5 @@
 package com.personalwebsite.application.website
 
-import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.SiteLocale
 
 /**
@@ -15,13 +14,5 @@ interface WebsiteQueries {
         locale: SiteLocale = SiteLocale.EN,
     ): String
 
-    suspend fun renderLegal(
-        document: LegalDocument,
-        locale: SiteLocale = SiteLocale.EN,
-    ): String
-
-    fun renderError(
-        message: String,
-        locale: SiteLocale = SiteLocale.EN,
-    ): String
+    fun renderError(message: String): String
 }

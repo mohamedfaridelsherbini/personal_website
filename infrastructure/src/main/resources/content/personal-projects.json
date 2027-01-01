@@ -69,10 +69,6 @@
       {
         "heading": "Outcome",
         "body": "Build times dropped by 30%, several other teams reused the module, and they can develop in parallel."
-      },
-      {
-        "heading": "What I'd do differently",
-        "body": "[ONE REAL LESSON, 2–3 SENTENCES]"
       }
     ],
     "diagram": "main app module ──▶ feature:api ◀── other teams' modules\n       │                 ▲\n       └──── wiring ──▶ feature:impl"

@@ -5,13 +5,11 @@ import com.personalwebsite.application.website.model.PageModel
 import com.personalwebsite.application.website.model.WebsiteViewModel
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
-import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.domain.entities.PersonalProject
 import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
-import com.personalwebsite.domain.usecases.GetLegalPageUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
 import com.personalwebsite.domain.usecases.GetPersonalProjectsUseCase
 import com.personalwebsite.domain.usecases.GetSkillsUseCase
@@ -28,7 +26,6 @@ class WebsiteService(
     private val getPersonalProjectsUseCase: GetPersonalProjectsUseCase,
     private val getLanguagesUseCase: GetLanguagesUseCase,
     private val getEducationUseCase: GetEducationUseCase,
-    private val getLegalPageUseCase: GetLegalPageUseCase,
     private val websiteView: WebsiteView,
     private val renderCache: RenderCache,
 ) : WebsiteQueries {
@@ -74,7 +71,7 @@ class WebsiteService(
             }
         } catch (e: Exception) {
             logger.error(e) { "Failed to load website data - ${e.message}" }
-            websiteView.renderError("Failed to load website data: ${e.message}", locale)
+            websiteView.renderError("Failed to load website data: ${e.message}")
         }
     }
 
@@ -130,42 +127,7 @@ class WebsiteService(
         }
     }
 
-    override suspend fun renderLegal(
-        document: LegalDocument,
-        locale: SiteLocale,
-    ): String =
-        renderCache.getOrPut("GET:${document.path(locale)}") {
-            val personalInfo = getPersonalInfoUseCase(locale)
-            val page = getLegalPageUseCase(document, locale)
-            val viewModel =
-                WebsiteViewModel(
-                    personalInfo = personalInfo,
-                    skills = emptyList(),
-                    workExperience = emptyList(),
-                    personalProjects = emptyList(),
-                    languages = emptyList(),
-                    education = emptyList(),
-                    locale = locale,
-                )
-            val metadata =
-                PageMetadata(
-                    title = "${page.title} – ${personalInfo.name}",
-                    description = page.description,
-                    canonicalUrl = "$baseUrl${document.path(locale)}",
-                    socialImageUrl = "$baseUrl/static/images/profile-social.jpg",
-                    modifiedTime = modifiedTime,
-                    alternates =
-                        SiteLocale.entries.map { it.code to "$baseUrl${document.path(it)}" } +
-                            ("x-default" to "$baseUrl${document.path(SiteLocale.EN)}"),
-                    ogLocale = ogLocale(locale),
-                )
-            websiteView.render(PageModel.Legal(document, page, metadata, viewModel))
-        }
-
-    override fun renderError(
-        message: String,
-        locale: SiteLocale,
-    ) = websiteView.renderError(message, locale)
+    override fun renderError(message: String) = websiteView.renderError(message)
 
     private fun buildHomeMetadata(
         personalInfo: PersonalInfo,

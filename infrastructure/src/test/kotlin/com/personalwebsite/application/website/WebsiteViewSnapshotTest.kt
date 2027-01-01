@@ -4,11 +4,9 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
-import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
-import com.personalwebsite.domain.usecases.GetLegalPageUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
 import com.personalwebsite.domain.usecases.GetPersonalProjectsUseCase
 import com.personalwebsite.domain.usecases.GetSkillsUseCase
@@ -17,7 +15,6 @@ import com.personalwebsite.infrastructure.cache.InMemoryRenderCache
 import com.personalwebsite.infrastructure.content.ContentLoader
 import com.personalwebsite.infrastructure.content.EducationRepositoryImpl
 import com.personalwebsite.infrastructure.content.LanguageRepositoryImpl
-import com.personalwebsite.infrastructure.content.LegalPageRepositoryImpl
 import com.personalwebsite.infrastructure.content.PersonalInfoRepositoryImpl
 import com.personalwebsite.infrastructure.content.PersonalProjectRepositoryImpl
 import com.personalwebsite.infrastructure.content.SkillRepositoryImpl
@@ -69,7 +66,6 @@ class WebsiteViewSnapshotTest {
                 getPersonalProjectsUseCase = getProjects,
                 getLanguagesUseCase = getLanguages,
                 getEducationUseCase = getEducation,
-                getLegalPageUseCase = GetLegalPageUseCase(LegalPageRepositoryImpl(loader)),
                 websiteView = websiteView,
                 renderCache = renderCache,
             )
@@ -130,21 +126,6 @@ class WebsiteViewSnapshotTest {
         }
 
     @Test
-    fun everyPageLinksTheLegalPagesOfItsLanguage() =
-        runBlocking {
-            SiteLocale.entries.forEach { locale ->
-                val pages =
-                    listOf(websiteQueries.renderHome(locale), websiteQueries.renderProject("alabal", locale)) +
-                        LegalDocument.entries.map { websiteQueries.renderLegal(it, locale) }
-                pages.forEach { html ->
-                    LegalDocument.entries.forEach {
-                        assertTrue(html.contains("href=\"${it.path(locale)}\""), "footer should link ${it.path(locale)}")
-                    }
-                }
-            }
-        }
-
-    @Test
     fun germanCaseStudyIsTranslated() =
         runBlocking {
             val html = websiteQueries.renderProject("check24-module-extraction", SiteLocale.DE)
@@ -178,14 +159,6 @@ class WebsiteViewSnapshotTest {
                 }
             }
         }
-
-    @Test
-    fun errorPageLinksTheLegalPagesOfTheRequestLanguage() {
-        val english = websiteQueries.renderError("Project not found", SiteLocale.EN)
-        val german = websiteQueries.renderError("Project not found", SiteLocale.DE)
-        assertTrue("href=\"/imprint\"" in english && "href=\"/privacy\"" in english)
-        assertTrue("href=\"/impressum\"" in german && "href=\"/datenschutz\"" in german)
-    }
 
     @Test
     fun noPageCarriesAPhoneNumber() =
