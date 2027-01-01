@@ -1,5 +1,7 @@
 package com.personalwebsite.application.website.model
 
+import com.personalwebsite.domain.entities.LegalDocument
+import com.personalwebsite.domain.entities.LegalPage
 import com.personalwebsite.domain.entities.PersonalProject
 
 /**
@@ -33,6 +35,13 @@ sealed class PageModel {
 
     data class Project(
         val project: PersonalProject,
+        override val metadata: PageMetadata,
+        override val site: WebsiteViewModel,
+    ) : PageModel()
+
+    data class Legal(
+        val document: LegalDocument,
+        val page: LegalPage,
         override val metadata: PageMetadata,
         override val site: WebsiteViewModel,
     ) : PageModel()

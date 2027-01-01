@@ -1,0 +1,63 @@
+{
+  "imprint": {
+    "title": "Imprint",
+    "description": "Provider information for this website.",
+    "sections": [
+      {
+        "heading": "Information under § 5 DDG",
+        "body": "[FULL NAME]\n[STREET AND NUMBER]\n[POSTCODE] Augsburg\nGermany"
+      },
+      {
+        "heading": "Contact",
+        "body": "Email: [EMAIL]"
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "How this website handles visitor data.",
+    "notice": "Draft. This text has not had a legal review yet.",
+    "sections": [
+      {
+        "heading": "Who is responsible",
+        "body": "[FULL NAME]\n[STREET AND NUMBER]\n[POSTCODE] Augsburg\nGermany\nEmail: [EMAIL]"
+      },
+      {
+        "heading": "In short",
+        "body": "This website has no analytics, no advertising and no contact form. It sets no cookies for visitors. To deliver the pages it uses Google Cloud, Firebase, Cloudflare and Google Fonts."
+      },
+      {
+        "heading": "Hosting and server logs",
+        "body": "The site runs on Google Cloud Run in Frankfurt (europe-west3) and is delivered through Firebase Hosting. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.\n\nWhen you open a page, the servers record your IP address, the date and time, the address you asked for, your browser and operating system, and the page you came from. This is needed to deliver the site, find faults and stop abuse. The legal basis is my legitimate interest in running a secure website (Art. 6(1)(f) GDPR).\n\nThe Cloud Run request logs are deleted after 30 days. Firebase Hosting keeps its own data on IP addresses for the period Google sets."
+      },
+      {
+        "heading": "Cloudflare",
+        "body": "All requests pass through Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Cloudflare provides the domain name service, protects the site and delivers it. It processes your IP address and the details of your request. It also hides the email addresses on the pages from automated collection, using a small script. Your browser may send Cloudflare a report when a connection fails. The legal basis is Art. 6(1)(f) GDPR."
+      },
+      {
+        "heading": "Google Fonts",
+        "body": "The pages load their fonts from Google's servers (fonts.googleapis.com and fonts.gstatic.com). Your browser connects to Google, which receives your IP address. The provider is Google Ireland Limited. The legal basis is Art. 6(1)(f) GDPR."
+      },
+      {
+        "heading": "Storage in your browser",
+        "body": "The home page stores one entry in your browser's session storage, so that the welcome animation shows only once. It contains no personal data, is not sent anywhere and is removed when you close the tab."
+      },
+      {
+        "heading": "Email",
+        "body": "If you email me, I process your address and your message to answer you (Art. 6(1)(b) or (f) GDPR). I delete them when I no longer need them, unless the law requires me to keep them."
+      },
+      {
+        "heading": "Links to other sites",
+        "body": "The site links to LinkedIn, GitHub, Google Play, the App Store and other sites. Nothing is sent to them until you click. Their own privacy policies apply."
+      },
+      {
+        "heading": "Transfers outside the EU",
+        "body": "Google and Cloudflare may process data in the USA. Both take part in the EU-US Data Privacy Framework."
+      },
+      {
+        "heading": "Your rights",
+        "body": "You can ask for access to your data, to have it corrected or deleted, to restrict its processing, and to receive it in a portable form (Art. 15 to 20 GDPR). You can object to processing based on legitimate interests (Art. 21 GDPR). You can also complain to a supervisory authority, for example the Bavarian State Office for Data Protection Supervision (BayLDA) in Ansbach."
+      }
+    ]
+  }
+}

@@ -2,7 +2,11 @@ package com.personalwebsite.infrastructure.web.view
 
 import com.personalwebsite.application.website.model.PageModel
 import com.personalwebsite.application.website.ports.WebsiteView
+import com.personalwebsite.domain.entities.LegalDocument
+import com.personalwebsite.domain.entities.SiteLocale
+import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 import com.personalwebsite.infrastructure.web.view.templates.HomePageRenderer
+import com.personalwebsite.infrastructure.web.view.templates.LegalPageRenderer
 import com.personalwebsite.infrastructure.web.view.templates.ProjectPageRenderer
 
 /**
@@ -11,15 +15,21 @@ import com.personalwebsite.infrastructure.web.view.templates.ProjectPageRenderer
 class HtmlWebsiteView(
     private val homeRenderer: HomePageRenderer = HomePageRenderer(),
     private val projectRenderer: ProjectPageRenderer = ProjectPageRenderer(),
+    private val legalRenderer: LegalPageRenderer = LegalPageRenderer(),
 ) : WebsiteView {
     override fun render(page: PageModel): String =
         when (page) {
             is PageModel.Home -> homeRenderer.render(page)
             is PageModel.Project -> projectRenderer.render(page)
+            is PageModel.Legal -> legalRenderer.render(page)
         }
 
-    override fun renderError(errorMessage: String): String =
+    override fun renderError(
+        errorMessage: String,
+        locale: SiteLocale,
+    ): String =
         buildString {
+            val text = SiteText.of(locale)
             appendLine("<!DOCTYPE html>")
             appendLine("<html>")
             appendLine("<head>")
@@ -35,6 +45,12 @@ class HtmlWebsiteView(
             appendLine("            <p>$errorMessage</p>")
             appendLine("        </div>")
             appendLine("    </main>")
+            appendLine("    <footer class=\"site-footer\">")
+            appendLine(
+                "        <p><a href=\"${LegalDocument.IMPRINT.path(locale)}\">${text.imprintLabel}</a> · " +
+                    "<a href=\"${LegalDocument.PRIVACY.path(locale)}\">${text.privacyLabel}</a></p>",
+            )
+            appendLine("    </footer>")
             appendLine("</body>")
             appendLine("</html>")
         }

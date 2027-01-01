@@ -1,6 +1,7 @@
 package com.personalwebsite.infrastructure.web.routing
 
 import com.personalwebsite.application.website.WebsiteQueries
+import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.SiteLocale
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
@@ -23,7 +24,15 @@ class RemovedProjectRoutesTest {
                 locale: SiteLocale,
             ): String = if (slug in existing) "project" else throw NoSuchElementException(slug)
 
-            override fun renderError(message: String) = message
+            override suspend fun renderLegal(
+                document: LegalDocument,
+                locale: SiteLocale,
+            ) = "${document.key}-${locale.code}"
+
+            override fun renderError(
+                message: String,
+                locale: SiteLocale,
+            ) = message
         }
 
     @Test
@@ -48,5 +57,19 @@ class RemovedProjectRoutesTest {
         testApplication {
             application { routing { projectRoutes(queries(existing = setOf("little"))) } }
             assertEquals("project", client.get("/projects/little").bodyAsText())
+        }
+
+    @Test
+    fun legalPagesAnswerOnTheirOwnAddresses() =
+        testApplication {
+            application { routing { legalRoutes(queries) } }
+            mapOf(
+                "/imprint" to "imprint-en",
+                "/privacy" to "privacy-en",
+                "/impressum" to "imprint-de",
+                "/datenschutz" to "privacy-de",
+            ).forEach { (path, body) ->
+                assertEquals(body, client.get(path).bodyAsText(), path)
+            }
         }
 }

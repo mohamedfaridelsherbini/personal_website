@@ -60,6 +60,16 @@ class PageHeadComponent {
         builder.appendLine("</head>")
     }
 
+    fun appendLegalHead(
+        builder: StringBuilder,
+        metadata: PageMetadata,
+    ) {
+        builder.appendLine("<head>")
+        appendCommonHead(builder, metadata)
+        builder.appendLine("    <script src=\"/static/js/smooth-scroll.js\" defer></script>")
+        builder.appendLine("</head>")
+    }
+
     private fun appendCommonHead(
         builder: StringBuilder,
         metadata: PageMetadata,

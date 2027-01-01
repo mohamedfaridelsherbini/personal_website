@@ -7,12 +7,14 @@ import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
 import com.personalwebsite.domain.repositories.EducationRepository
 import com.personalwebsite.domain.repositories.LanguageRepository
+import com.personalwebsite.domain.repositories.LegalPageRepository
 import com.personalwebsite.domain.repositories.PersonalInfoRepository
 import com.personalwebsite.domain.repositories.PersonalProjectRepository
 import com.personalwebsite.domain.repositories.SkillRepository
 import com.personalwebsite.domain.repositories.WorkExperienceRepository
 import com.personalwebsite.domain.usecases.GetEducationUseCase
 import com.personalwebsite.domain.usecases.GetLanguagesUseCase
+import com.personalwebsite.domain.usecases.GetLegalPageUseCase
 import com.personalwebsite.domain.usecases.GetPersonalInfoUseCase
 import com.personalwebsite.domain.usecases.GetPersonalProjectsUseCase
 import com.personalwebsite.domain.usecases.GetSkillsUseCase
@@ -22,6 +24,7 @@ import com.personalwebsite.infrastructure.cache.InMemoryRenderCache
 import com.personalwebsite.infrastructure.content.ContentLoader
 import com.personalwebsite.infrastructure.content.EducationRepositoryImpl
 import com.personalwebsite.infrastructure.content.LanguageRepositoryImpl
+import com.personalwebsite.infrastructure.content.LegalPageRepositoryImpl
 import com.personalwebsite.infrastructure.content.PersonalInfoRepositoryImpl
 import com.personalwebsite.infrastructure.content.PersonalProjectRepositoryImpl
 import com.personalwebsite.infrastructure.content.SkillRepositoryImpl
@@ -49,6 +52,7 @@ val appModule =
         single<PersonalProjectRepository> { PersonalProjectRepositoryImpl(contentLoader = get()) }
         single<LanguageRepository> { LanguageRepositoryImpl(contentLoader = get()) }
         single<EducationRepository> { EducationRepositoryImpl(contentLoader = get()) }
+        single<LegalPageRepository> { LegalPageRepositoryImpl(contentLoader = get()) }
 
         // Use cases - these are pretty straightforward
         single { GetPersonalInfoUseCase(get()) }
@@ -57,6 +61,7 @@ val appModule =
         single { GetPersonalProjectsUseCase(get()) }
         single { GetLanguagesUseCase(get()) }
         single { GetEducationUseCase(get()) }
+        single { GetLegalPageUseCase(get()) }
 
         // View - only have HTML view for now, might add others later
         single<WebsiteView> { HtmlWebsiteView() }
@@ -70,6 +75,7 @@ val appModule =
                 getPersonalProjectsUseCase = get(),
                 getLanguagesUseCase = get(),
                 getEducationUseCase = get(),
+                getLegalPageUseCase = get(),
                 websiteView = get(),
                 renderCache = get(),
             )

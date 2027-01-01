@@ -1,6 +1,7 @@
 package com.personalwebsite.infrastructure.web.routing
 
 import com.personalwebsite.application.website.ContentDates
+import com.personalwebsite.domain.entities.LegalDocument
 import com.personalwebsite.domain.entities.SiteLocale
 import com.personalwebsite.domain.usecases.GetPersonalProjectsUseCase
 import io.ktor.http.ContentType
@@ -27,6 +28,14 @@ fun Routing.sitemapRoutes(
                     appendLine("    <changefreq>weekly</changefreq>")
                     appendLine("    <priority>1.0</priority>")
                     appendLine("  </url>")
+
+                    LegalDocument.entries.forEach { document ->
+                        appendLine("  <url>")
+                        appendLine("    <loc>$siteBaseUrl${document.path(locale)}</loc>")
+                        appendLine("    <changefreq>yearly</changefreq>")
+                        appendLine("    <priority>0.3</priority>")
+                        appendLine("  </url>")
+                    }
 
                     projects.forEach { project ->
                         appendLine("  <url>")
