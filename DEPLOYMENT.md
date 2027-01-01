@@ -62,13 +62,15 @@ The session cookie is named `__session` because Firebase Hosting only forwards t
 
 ### First manual deploy (verifies everything before wiring CI)
 
+This publishes to production. Use `--update-env-vars`, which keeps the variables already on the service; `--set-env-vars` replaces them all and would remove the admin sign-in settings.
+
 ```bash
 gcloud run deploy personal-website \
   --source . \
   --project personal-website-d0cd0 \
   --region europe-west3 \
   --allow-unauthenticated \
-  --set-env-vars "SITE_BASE_URL=https://www.mohamedfaridelsherbini.com"
+  --update-env-vars "SITE_BASE_URL=https://www.mohamedfaridelsherbini.com"
 
 firebase deploy --only hosting --project personal-website-d0cd0
 ```
