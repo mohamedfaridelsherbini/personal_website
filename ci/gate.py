@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Decides what a run of main or develop should do. Run from the repository root.
+"""Decides what a run of a publishing branch should do. Run from the repository root.
 
-gate.py check  <state dir> <branch>   prints "decision|reason"
-    publish  code changed and BUILD_NUMBER went up since the last successful run
-    tests    code changed, same BUILD_NUMBER: lint and test only
+gate.py check  <state dir>   prints "decision|reason"
+    publish  code changed and BUILD_NUMBER went up since the last publish
+    tests    code changed, but not newer than what is published: lint and test only
     skip     only ignored files changed
-gate.py record <state dir> <branch>   remember this commit (one record per branch)
+gate.py record <state dir>   remember this commit as published
+
+There is one record for all branches, because they all publish to the same production.
 """
 import fnmatch
 import json
@@ -29,7 +31,7 @@ def build_number():
 
 def decide(last):
     if not last:
-        return "publish", "no earlier successful run"
+        return "publish", "nothing published before"
     try:
         # --no-renames: code moved into an ignored folder still counts as a change.
         changed = git("diff", "--name-only", "--no-renames", "-z", last["sha"], "HEAD").split("\0")
@@ -38,14 +40,17 @@ def decide(last):
     code = [p for p in changed if p and not any(fnmatch.fnmatchcase(p, rule) for rule in IGNORED)]
     if not code:
         return "skip", f"no code changes since {last['sha'][:7]}"
+    # Exit 1 means HEAD lacks the published commit, so publishing it would take changes off the site.
+    if subprocess.run(["git", "merge-base", "--is-ancestor", last["sha"], "HEAD"]).returncode == 1:
+        return "tests", f"does not contain the published commit {last['sha'][:7]}: merge it first"
     now = build_number()
     if now <= last["build"]:
         return "tests", f"{len(code)} code files changed, build {now} not raised"
     return "publish", f"{len(code)} code files changed, build {last['build']} -> {now}"
 
 
-def main(action, state_dir, branch):
-    record = os.path.join(state_dir, f"{branch}.json")
+def main(action, state_dir):
+    record = os.path.join(state_dir, "production.json")
     if action == "check":
         last = None
         if os.path.exists(record):
