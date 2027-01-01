@@ -6,6 +6,9 @@ def lint(String module) {
 
 def green() { currentBuild.currentResult == 'SUCCESS' }
 
+// These branches publish to production by themselves. No branch waits for an approval.
+def publishes(String branch) { branch in ['main', 'develop'] || branch.startsWith('release/') }
+
 pipeline {
   agent any
   options {
@@ -24,9 +27,9 @@ pipeline {
   stages {
     stage('Plan') {
       steps { script {
-        def result = 'skip|only main and develop are built'
-        if (env.BRANCH_NAME in ['main', 'develop']) {
-          result = sh(returnStdout: true, script: 'python3 -I ci/gate.py check "$STATE_DIR" "$BRANCH_NAME"').trim()
+        def result = 'skip|only main, develop and release/* are built'
+        if (publishes(env.BRANCH_NAME)) {
+          result = sh(returnStdout: true, script: 'python3 -I ci/gate.py check "$STATE_DIR"').trim()
         }
         env.GATE = result.split('\\|', 2)[0]
         currentBuild.description = result.replace('|', ': ')
@@ -65,12 +68,12 @@ pipeline {
       }
     }
     stage('Deploy Cloud Run') {
-      when { expression { env.BRANCH_NAME == 'main' && env.GATE == 'publish' && green() } }
+      when { expression { env.GATE == 'publish' && green() } }
       // No --set-env-vars: Cloud Run keeps the settings the service already has.
       steps { sh 'gcloud run deploy personal-website --source . --project "$GCP_PROJECT" --region europe-west3 --allow-unauthenticated --quiet' }
     }
     stage('Deploy Hosting') {
-      when { expression { env.BRANCH_NAME == 'main' && env.GATE == 'publish' && green() } }
+      when { expression { env.GATE == 'publish' && green() } }
       // firebase is installed through nvm, which only bash can load.
       steps { sh '''#!/bin/bash
         set -eo pipefail
@@ -80,7 +83,7 @@ pipeline {
     }
     stage('Record') {
       when { expression { env.GATE == 'publish' && green() } }
-      steps { sh 'python3 -I ci/gate.py record "$STATE_DIR" "$BRANCH_NAME"' }
+      steps { sh 'python3 -I ci/gate.py record "$STATE_DIR"' }
     }
   }
 }
