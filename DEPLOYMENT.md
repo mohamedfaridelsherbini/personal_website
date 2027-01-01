@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). Jenkins deploys every push to `main` once checks, tests and the build pass; see [`ci/README.md`](ci/README.md). The old DigitalOcean path is described at the end.
+Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). Jenkins deploys `main` when `BUILD_NUMBER` was raised and lint, tests and the build pass; see [`ci/README.md`](ci/README.md). The old DigitalOcean path is described at the end.
 
 ## Prerequisites
 
@@ -79,7 +79,7 @@ In the Firebase console: **Hosting → Add custom domain** → `www.mohamedfarid
 
 ### Continuous deployment
 
-The `personal-website` Jenkins job checks GitHub every minute. On `main` it runs ktlint, the tests and `shadowJar`, then `gcloud run deploy --source .` (Cloud Build builds the Dockerfile) and `firebase deploy --only hosting`, with no approval step. Pull requests and other branches are not built. The commands are in [`ci/ci.json`](ci/ci.json).
+The website's own Jenkins pipeline checks GitHub every minute. On `main`, when `BUILD_NUMBER` was raised, it runs ktlint, the tests and `shadowJar`, then `gcloud run deploy --source .` (Cloud Build builds the Dockerfile) and `firebase deploy --only hosting`, with no approval step. The rules are in [`ci/README.md`](ci/README.md), the commands in [`ci/Jenkinsfile`](ci/Jenkinsfile).
 
 ### Storage note
 

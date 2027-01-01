@@ -1,0 +1,86 @@
+// CI/CD for this website only. Nothing here depends on the shared ~/ci engine. See ci/README.md.
+def lint(String module) {
+  // A failed lint marks the build red but lets the other modules and the tests run.
+  catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') { sh "./gradlew :${module}:ktlintCheck" }
+}
+
+def green() { currentBuild.currentResult == 'SUCCESS' }
+
+pipeline {
+  agent any
+  options {
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    timeout(time: 60, unit: 'MINUTES')
+  }
+  environment {
+    JAVA_HOME = """${sh(returnStdout: true, script: '/usr/libexec/java_home -v 21').trim()}"""
+    PATH = "/opt/homebrew/bin:${env.PATH}"
+    LANG = 'en_US.UTF-8'
+    GCP_PROJECT = 'personal-website-d0cd0'
+    // Outside the workspace, so a wiped workspace does not forget what was published.
+    STATE_DIR = "${env.JENKINS_HOME}/personal-website-published"
+  }
+  stages {
+    stage('Plan') {
+      steps { script {
+        def result = 'skip|only main and develop are built'
+        if (env.BRANCH_NAME in ['main', 'develop']) {
+          result = sh(returnStdout: true, script: 'python3 -I ci/gate.py check "$STATE_DIR" "$BRANCH_NAME"').trim()
+        }
+        env.GATE = result.split('\\|', 2)[0]
+        currentBuild.description = result.replace('|', ': ')
+        echo currentBuild.description
+      } }
+    }
+    stage('Lint domain') {
+      when { expression { env.GATE != 'skip' } }
+      steps { script { lint('domain') } }
+    }
+    stage('Lint application') {
+      when { expression { env.GATE != 'skip' } }
+      steps { script { lint('application') } }
+    }
+    stage('Lint infrastructure') {
+      when { expression { env.GATE != 'skip' } }
+      steps { script { lint('infrastructure') } }
+    }
+    stage('Lint bootstrap') {
+      when { expression { env.GATE != 'skip' } }
+      steps { script { lint('bootstrap') } }
+    }
+    stage('Test core modules') {
+      when { expression { env.GATE != 'skip' } }
+      steps { sh './gradlew :domain:test :application:test :bootstrap:test' }
+    }
+    stage('Test web') {
+      when { expression { env.GATE != 'skip' } }
+      steps { sh './gradlew :infrastructure:test' }
+    }
+    stage('Build JAR') {
+      when { expression { env.GATE == 'publish' && green() } }
+      steps {
+        sh './gradlew :bootstrap:shadowJar'
+        archiveArtifacts artifacts: 'bootstrap/build/libs/*.jar'
+      }
+    }
+    stage('Deploy Cloud Run') {
+      when { expression { env.BRANCH_NAME == 'main' && env.GATE == 'publish' && green() } }
+      // No --set-env-vars: Cloud Run keeps the settings the service already has.
+      steps { sh 'gcloud run deploy personal-website --source . --project "$GCP_PROJECT" --region europe-west3 --allow-unauthenticated --quiet' }
+    }
+    stage('Deploy Hosting') {
+      when { expression { env.BRANCH_NAME == 'main' && env.GATE == 'publish' && green() } }
+      // firebase is installed through nvm, which only bash can load.
+      steps { sh '''#!/bin/bash
+        set -eo pipefail
+        . "$HOME/.nvm/nvm.sh"
+        firebase deploy --only hosting --project "$GCP_PROJECT" --non-interactive
+      ''' }
+    }
+    stage('Record') {
+      when { expression { env.GATE == 'publish' && green() } }
+      steps { sh 'python3 -I ci/gate.py record "$STATE_DIR" "$BRANCH_NAME"' }
+    }
+  }
+}

@@ -1,69 +1,47 @@
-# Personal website: branches, Jenkins and publishing
+# CI/CD
 
-Read this before pushing, merging or releasing. The settings are in [`ci.json`](ci.json), next to this file.
+This website has its own pipeline: [`Jenkinsfile`](Jenkinsfile) and [`gate.py`](gate.py). It does not use the shared `~/ci` engine or GitHub Actions. Read this before you push or merge.
 
-Jenkins runs on the build Mac (<http://127.0.0.1:8080>) and checks GitHub every minute. It only works while that Mac is on and Jenkins is running (`brew services run jenkins-lts`). The pipeline engine is in `~/ci` on the same machine. GitHub Actions is not used.
+Jenkins runs on the build Mac (<http://127.0.0.1:8080>) and only works while that Mac is on.
 
 ## What each branch does
 
-| Branch you push | What Jenkins does |
+| Branch | What Jenkins does |
 |---|---|
-| `main` | Checks, tests and build, then **production at once, with no approval**: Cloud Run and Firebase Hosting |
-| Any other branch, and pull requests | Nothing |
+| `main` | Lint, test, build, then **production at once, with no approval** |
+| `develop` | Lint, test, build. Never publishes |
+| Other branches and pull requests | Nothing |
 
-## Making a change
+## Bumping the version
 
-1. Branch from `main`: `git switch main && git pull && git switch -c feature/<name>`.
-2. Run the checks on your machine: `./gradlew ktlintCheck test`.
-3. Push the branch and open a pull request into `main`. Nothing runs on the pull request.
-4. Merging it **deploys production**.
+Raise `BUILD_NUMBER` in [`version.properties`](../version.properties) in the change you want published.
 
-## Jenkins
-
-Stages: Checkout, Plan, Checks, Test, Build, then Beta, Production, or Ready for release, Approve and Release.
-A failed check or test means nothing is published.
-
-To run by hand, open the `personal-website` job and choose **Build with Parameters**:
-
-| Parameter | Meaning |
+| What changed since the branch's last successful run | What runs |
 |---|---|
-| `BRANCH` | Branch to run |
-| `PUBLISH` | Off: CI only. On: publish what the branch allows |
-| `FULL` | Run checks, tests and build |
+| Only `*.md`, `docs/` or `design/` | Nothing |
+| Code, same `BUILD_NUMBER` | Lint and tests |
+| Code, higher `BUILD_NUMBER` | Everything the branch allows |
 
-## fastlane
+`main` and `develop` are compared separately. A branch with no record yet counts as new, so the first run of `main` publishes. A run is recorded only when all of it succeeds.
 
-Not used here. The publish commands in `ci.json` run directly.
+## Stages
 
-## Running it from a terminal (build Mac, from the repository root)
+Plan, Lint (one stage per module), Test core modules, Test web, Build JAR, Deploy Cloud Run, Deploy Hosting, Record. The failed stage names the part that broke.
 
-```bash
-bash ~/ci/scripts/ci.sh checks personal-website
-bash ~/ci/scripts/ci.sh test personal-website
-DRY_RUN=1 bash ~/ci/scripts/publish.sh run personal-website web production
-```
+## Setting up the job (once)
 
-`DRY_RUN=1` only prints what would run. Without it the command **publishes**.
+Do these in order. Doing step 3 before step 1 would publish from the old shared job.
 
-## Changing the settings
+1. In `~/ci/projects.json`, remove the `personal-website` entry, then disable the old `personal-website` job.
+2. In Jenkins: **New Item**, name it `website`, type **Multibranch Pipeline**.
+   - Branch source: Git, `https://github.com/mohamedfaridelsherbini/personal_website`
+   - Behaviour **Filter by name (with wildcards)**: include `main develop`
+   - Build configuration: script path `ci/Jenkinsfile`
+   - Scan triggers: periodically, every 1 minute
+3. Merge this change into `main`. Until then the new job finds nothing to build.
 
-Edit `ci.json` and push. Jenkins reads it from the branch it is building, so a change on `develop` does not affect a release branch until it is merged there.
-
-| Key | Meaning |
-|---|---|
-| `checks`, `test`, `build` | Commands for each stage |
-| `stages` | Stages run for `develop` (release branches and `main` always run all) |
-| `publish.<platform>.beta` | Publishing from `develop` |
-| `publish.<platform>.production` | Publishing to production |
-| `production_branch` | A branch that publishes to production with no approval |
-
-## Keys
-
-Store keys, signing files and passwords stay on the build Mac, outside git. Never commit them, print them or put them in `ci.json`.
+The build Mac needs Java 21, `gcloud` and `firebase` (installed through nvm), both signed in.
 
 ## When a run fails
 
-| Message | What to do |
-|---|---|
-| `NOT SET UP` | A key or settings file named in the log is missing on the build Mac |
-| Build waits for a free executor | Jenkins runs one build at a time |
+Fix it and push, or press **Build Now** on the branch to run the same commit again.
