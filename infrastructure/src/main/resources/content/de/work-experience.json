@@ -8,7 +8,7 @@
       "Entwicklung und Veröffentlichung von AlaBal, einer standortbasierten Erinnerungs-App, live bei Google Play und im App Store: gemeinsame Logik mit Kotlin Multiplatform, UIs in Jetpack Compose und SwiftUI, Core Location Region Monitoring, XCTest und XCUITest. iOS-Signierung, App Store Connect und Apple-Review selbst durchgeführt.",
       "Aufbau des AlaBal-Backends und der Tools: Firebase (Auth, Firestore, FCM, Crashlytics), TypeScript Cloud Functions, im Emulator getestete Security Rules, ein React/TypeScript-Admin-Panel sowie CI und Deployment mit GitHub Actions.",
       "Entwicklung des Eldaem-Android-Clients von Grund auf (19 Gradle-Module, Kotlin, Jetpack Compose, Hilt, Navigation 3, Firebase, MockK) sowie Weiterentwicklung und Refactoring der Web-App mit React, TypeScript, Vite, Tailwind CSS und Firebase.",
-      "Entwicklung und Betrieb der persönlichen Website als Kotlin-Backend mit Ktor und Koin (Clean Architecture, vier Module, serverseitig gerendertes HTML), mit Snapshot-Tests, ktlint und Deployment über GitHub Actions auf Cloud Run und Firebase Hosting."
+      "Entwicklung und Betrieb der persönlichen Website als Kotlin-Backend mit Ktor und Koin (Clean Architecture, vier Module, serverseitig gerendertes HTML), mit Snapshot-Tests, ktlint und Deployment über Jenkins auf Cloud Run und Firebase Hosting."
     ]
   },
   {
