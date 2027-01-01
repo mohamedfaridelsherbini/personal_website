@@ -45,7 +45,9 @@ class PersonalProjectRepositoryImpl(
                 highlights = highlights ?: project.highlights,
                 sections = sections ?: project.sections,
                 diagram = diagram ?: project.diagram,
-                textLocale = locale,
+                textLocale = if (description != null) locale else project.textLocale,
+                categoryLocale = if (category != null) locale else project.categoryLocale,
+                roleLocale = if (role != null) locale else project.roleLocale,
             )
     }
 

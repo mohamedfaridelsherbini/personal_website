@@ -16,7 +16,7 @@ object FooterComponent {
     ) {
         builder.appendLine("    <footer class=\"site-footer\">")
         builder.appendLine(
-            "        <p>© 2026 ${personalInfo.name} · ${text.builtWith.escapeHtml()} · <a href=\"${text.cvPath}\" target=\"_blank\" rel=\"noopener\">${text.cvShortLabel.escapeHtml()}</a></p>",
+            "        <p>© 2026 ${personalInfo.name} · ${text.builtWith.escapeHtml()} · <a href=\"${text.cvPath}\" target=\"_blank\" rel=\"noopener\">${text.cvShortLabel.escapeHtml()}</a> · <a href=\"${text.otherCvPath}\" target=\"_blank\" rel=\"noopener\"${text.otherCvAttributes}>${text.otherCvLabel.escapeHtml()}</a></p>",
         )
         builder.appendLine("    </footer>")
     }

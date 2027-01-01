@@ -87,6 +87,9 @@ class PageHeadComponent {
         }
         builder.appendLine("    <meta property=\"og:locale\" content=\"${metadata.ogLocale}\">")
         builder.appendLine("    <meta property=\"og:type\" content=\"${metadata.ogType}\">")
+        metadata.modifiedTime?.let {
+            builder.appendLine("    <meta property=\"article:modified_time\" content=\"$it\">")
+        }
         builder.appendLine("    <meta property=\"og:title\" content=\"${metadata.title}\">")
         builder.appendLine("    <meta property=\"og:description\" content=\"$encodedDescription\">")
         builder.appendLine("    <meta property=\"og:url\" content=\"${metadata.canonicalUrl}\">")

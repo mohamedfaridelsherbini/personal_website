@@ -1,6 +1,7 @@
 package com.personalwebsite.application.website
 
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.personalwebsite.application.website.ports.RenderCache
 import com.personalwebsite.application.website.ports.WebsiteView
 import com.personalwebsite.domain.entities.SiteLocale
@@ -116,12 +117,12 @@ class WebsiteViewSnapshotTest {
         }
 
     @Test
-    fun eachLanguageLinksOnlyItsOwnCv() =
+    fun eachLanguageListsItsOwnCvFirstAndLinksBoth() =
         runBlocking {
             val english = websiteQueries.renderHome(SiteLocale.EN)
             val german = websiteQueries.renderHome(SiteLocale.DE)
-            assertTrue(english.contains(SiteText.CV_EN_PATH) && !english.contains(SiteText.CV_DE_PATH), "English home")
-            assertTrue(german.contains(SiteText.CV_DE_PATH) && !german.contains(SiteText.CV_EN_PATH), "German home")
+            assertTrue(english.indexOf(SiteText.CV_EN_PATH) in 0 until english.indexOf(SiteText.CV_DE_PATH), "English home")
+            assertTrue(german.indexOf(SiteText.CV_DE_PATH) in 0 until german.indexOf(SiteText.CV_EN_PATH), "German home")
         }
 
     @Test
@@ -136,10 +137,27 @@ class WebsiteViewSnapshotTest {
     @Test
     fun untranslatedProjectsAreMarkedAsEnglishOnGermanPages() =
         runBlocking {
-            val untranslated = websiteQueries.renderProject("spl-fantasy", SiteLocale.DE)
+            val untranslated = websiteQueries.renderProject("greenhub", SiteLocale.DE)
             assertTrue(untranslated.contains("<h1 class=\"project-title\" lang=\"en\">"), "English title should be marked")
             val translated = websiteQueries.renderProject("alabal", SiteLocale.DE)
             assertTrue(translated.contains("<h1 class=\"project-title\">"), "German title should inherit the page language")
+        }
+
+    @Test
+    fun structuredDataIsValidJson() =
+        runBlocking {
+            SiteLocale.entries.forEach { locale ->
+                listOf(
+                    websiteQueries.renderHome(locale) to "Person",
+                    websiteQueries.renderProject("check24-module-extraction", locale) to "CreativeWork",
+                ).forEach { (html, type) ->
+                    val json = html.substringAfter("<script type=\"application/ld+json\">").substringBefore("</script>")
+                    // getAdapter().fromJson is strict enough to reject stray backslashes, unlike JsonParser.
+                    val data = Gson().getAdapter(JsonObject::class.java).fromJson(json)
+                    assertEquals("https://schema.org", data["@context"].asString)
+                    assertEquals(type, data["@type"].asString)
+                }
+            }
         }
 
     @Test

@@ -1603,37 +1603,6 @@ main {
   text-transform: uppercase;
 }
 
-/* Quote */
-.quote-section {
-  max-width: 860px;
-  margin: 72px auto 40px;
-  text-align: center;
-  padding: 32px 28px;
-  border-radius: 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.quote-text {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  letter-spacing: 0;
-}
-
-.quote-author {
-  display: block;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
 /* Footer */
 .site-footer {
   padding: 40px;
@@ -1935,11 +1904,9 @@ header { height: 80px; padding: 0 max(24px, calc((100% - 1200px) / 2 + 24px)); b
 .project-section .project-card .project-title { font-family: var(--ds-heading); font-weight: 600; text-transform: none; color: var(--ds-graphite); }
 .project-section .tech-tag, .minimal-project-card .tech-tag { background: var(--ds-bg); border: 1px solid var(--ds-border); color: var(--ds-graphite); border-radius: 8px; font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; text-transform: none; }
 
-.quote-section { max-width: 1200px; margin: 0 auto; padding: 72px 24px; border: 0; text-align: left; background: var(--ds-graphite); color: #fff; max-width: none; }
-.quote-text { max-width: 1200px; margin: 0 auto; font-family: var(--ds-heading); font-size: clamp(24px, 3vw, 40px); font-weight: 600; line-height: 1.25; text-transform: none; color: #fff; }
-.quote-author { max-width: 1200px; margin: 16px auto 0; font-family: var(--font-sans); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ds-mist); }
 .site-footer { padding: 32px 24px; background: var(--ds-graphite); border-top: 1px solid var(--ds-slate); text-align: left; }
 .site-footer p { max-width: 1200px; margin: 0 auto; font-family: var(--font-sans); font-size: 14px; color: var(--ds-mist); }
+.site-footer a { color: var(--ds-mist); }
 
 @media (max-width: 960px) {
   .project-meta { grid-template-columns: 1fr; }

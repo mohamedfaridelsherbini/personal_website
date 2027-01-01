@@ -6,7 +6,7 @@ import com.personalwebsite.domain.entities.PersonalInfo
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
 
 /**
- * Home page hero (name, role, CV download, visible email) and the proof strip under it.
+ * Home page hero (name, role, CV downloads, visible email) and the proof strip under it.
  */
 object HeroSectionComponent {
     fun append(
@@ -25,6 +25,9 @@ object HeroSectionComponent {
         builder.appendLine("                <div class=\"hero-intro-actions\">")
         builder.appendLine(
             "                    <a href=\"${text.cvPath}\" class=\"ds-button ds-button--primary\" target=\"_blank\" rel=\"noopener\">${text.cvLabel.escapeHtml()}</a>",
+        )
+        builder.appendLine(
+            "                    <a href=\"${text.otherCvPath}\" class=\"ds-button ds-button--outline\" target=\"_blank\" rel=\"noopener\"${text.otherCvAttributes}>${text.otherCvLabel.escapeHtml()}</a>",
         )
         builder.appendLine(
             "                    <a href=\"mailto:$email\" class=\"ds-button ds-button--outline\">${text.emailMe.escapeHtml()}</a>",

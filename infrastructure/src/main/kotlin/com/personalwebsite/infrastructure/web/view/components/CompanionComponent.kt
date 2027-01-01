@@ -34,7 +34,7 @@ object CompanionComponent {
         }
         builder.appendLine("        <div class=\"companion-popover\" data-companion-popover id=\"companion-menu\" hidden>")
         builder.appendLine("            <p class=\"companion-popover-title\">${text.contactOptions.escapeHtml()}</p>")
-        builder.appendLine("            <a href=\"mailto:${personalInfo.email.escapeHtml()}\">Email</a>")
+        builder.appendLine("            <a href=\"mailto:${personalInfo.email.escapeHtml()}\">${text.emailLabel.escapeHtml()}</a>")
         builder.appendLine("            <a href=\"${personalInfo.linkedin.escapeHtml()}\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>")
         builder.appendLine("            <a href=\"${personalInfo.github.escapeHtml()}\" target=\"_blank\" rel=\"noopener\">GitHub</a>")
         builder.appendLine("            <p class=\"companion-popover-note\">${text.companionNote.escapeHtml()}</p>")

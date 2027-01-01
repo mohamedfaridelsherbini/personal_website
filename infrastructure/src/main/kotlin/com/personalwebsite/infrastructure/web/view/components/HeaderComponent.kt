@@ -25,15 +25,17 @@ object HeaderComponent {
         text: SiteText,
         slug: String,
     ) {
+        append(builder, personalInfo, text, homeLinks(text), navClass = "nav-panel is-static") { SiteText.of(it).projectPath(slug) }
+    }
+
+    private fun homeLinks(text: SiteText): List<Pair<String, String>> {
         val home = text.homePath
-        val links =
-            listOf(
-                text.navHome to home,
-                text.navWork to "$home#big-projects",
-                text.navAbout to "$home#about",
-                text.navContact to "$home#contact",
-            )
-        append(builder, personalInfo, text, links, navClass = "nav-panel is-static") { SiteText.of(it).projectPath(slug) }
+        return listOf(
+            text.navHome to home,
+            text.navWork to "$home#big-projects",
+            text.navAbout to "$home#about",
+            text.navContact to "$home#contact",
+        )
     }
 
     private fun append(

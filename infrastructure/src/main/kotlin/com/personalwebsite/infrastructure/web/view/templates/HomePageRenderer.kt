@@ -11,7 +11,6 @@ import com.personalwebsite.infrastructure.web.view.components.HeaderComponent
 import com.personalwebsite.infrastructure.web.view.components.HeroSectionComponent
 import com.personalwebsite.infrastructure.web.view.components.PageHeadComponent
 import com.personalwebsite.infrastructure.web.view.components.ProjectsSectionComponent
-import com.personalwebsite.infrastructure.web.view.components.QuoteSectionComponent
 import com.personalwebsite.infrastructure.web.view.components.SkillsOverviewComponent
 import com.personalwebsite.infrastructure.web.view.components.SkillsSectionComponent
 import com.personalwebsite.infrastructure.web.view.i18n.SiteText
@@ -43,7 +42,6 @@ class HomePageRenderer(
             SkillsSectionComponent.append(this, site.skills, text)
             EducationSectionComponent.append(this, site.education, site.languages, text)
             ContactSectionComponent.append(this, personalInfo, text)
-            QuoteSectionComponent.append(this, personalInfo, text)
             appendLine("    </main>")
             FooterComponent.append(this, personalInfo, text)
             CompanionComponent.append(this, personalInfo, withWelcome = true, text = text)

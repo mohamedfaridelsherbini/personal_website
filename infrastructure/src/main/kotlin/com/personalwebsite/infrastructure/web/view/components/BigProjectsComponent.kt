@@ -30,7 +30,11 @@ object BigProjectsComponent {
             // A card with outside links cannot itself be a link, so the actions sit side by side inside it.
             builder.appendLine("                    <article class=\"big-project $tone\">")
             builder.appendLine("                        <div>")
-            builder.appendLine("                            <p class=\"big-project-status\"$lang>${project.category.escapeHtml()}</p>")
+            builder.appendLine(
+                "                            <p class=\"big-project-status\"${text.langAttribute(
+                    project.categoryLocale,
+                )}>${project.category.escapeHtml()}</p>",
+            )
             builder.appendLine("                            <h3$lang>${project.name.escapeHtml()}</h3>")
             builder.appendLine("                            <p class=\"big-project-desc\"$lang>${project.description.escapeHtml()}</p>")
             builder.appendLine("                        </div>")

@@ -20,6 +20,10 @@ data class PersonalProject(
     val diagram: String? = null,
     /** Language the text fields are written in; stays English when there is no translation. */
     val textLocale: SiteLocale = SiteLocale.EN,
+    /** Language of [category], which can be translated while the text is still English. */
+    val categoryLocale: SiteLocale = textLocale,
+    /** Language of [role], for the same reason. */
+    val roleLocale: SiteLocale = textLocale,
 )
 
 data class ProjectLink(

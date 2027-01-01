@@ -4,12 +4,16 @@ import com.personalwebsite.application.website.WebsiteQueries
 import com.personalwebsite.domain.entities.SiteLocale
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call
+import io.ktor.server.response.respondRedirect
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.get
 import mu.KotlinLogging
 
 private val logger = KotlinLogging.logger {}
+
+/** Projects that were taken down; their old addresses go to the home page. */
+private val removedProjects = listOf("little", "eleven")
 
 fun Routing.projectRoutes(websiteQueries: WebsiteQueries) {
     SiteLocale.entries.forEach { locale -> projectRoute(websiteQueries, locale) }
@@ -31,8 +35,12 @@ private fun Routing.projectRoute(
             val html = websiteQueries.renderProject(slug, locale)
             call.respondText(html, HtmlUtf8)
         } catch (missing: NoSuchElementException) {
-            val errorHtml = websiteQueries.renderError("Project not found")
-            call.respondText(errorHtml, HtmlUtf8, HttpStatusCode.NotFound)
+            if (slug in removedProjects) {
+                call.respondRedirect("${locale.pathPrefix}/", permanent = true)
+            } else {
+                val errorHtml = websiteQueries.renderError("Project not found")
+                call.respondText(errorHtml, HtmlUtf8, HttpStatusCode.NotFound)
+            }
         } catch (exception: Exception) {
             logger.error(exception) { "Failed to render project detail for $slug" }
             val errorHtml = websiteQueries.renderError("Failed to load project: ${exception.message}")
