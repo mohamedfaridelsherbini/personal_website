@@ -28,17 +28,16 @@ Raise `BUILD_NUMBER` in [`version.properties`](../version.properties) in the cha
 
 Plan, Lint (one stage per module), Test core modules, Test web, Build JAR, Deploy Cloud Run, Deploy Hosting, Record. The failed stage names the part that broke.
 
-## Setting up the job (once)
+## The Jenkins job
 
-Do these in order. Doing step 3 before step 1 would publish from the old shared job.
+The job is `personal-website`, a **Multibranch Pipeline**. To create it again: **New Item**, then
 
-1. In `~/ci/projects.json`, remove the `personal-website` entry, then disable the old `personal-website` job.
-2. In Jenkins: **New Item**, name it `website`, type **Multibranch Pipeline**.
-   - Branch source: Git, `https://github.com/mohamedfaridelsherbini/personal_website`
-   - Behaviour **Filter by name (with wildcards)**: include `main develop`
-   - Build configuration: script path `ci/Jenkinsfile`
-   - Scan triggers: periodically, every 1 minute
-3. Merge this change into `main`. Until then the new job finds nothing to build.
+- Branch source: Git, `https://github.com/mohamedfaridelsherbini/personal_website`
+- Behaviour **Filter by name (with wildcards)**: include `main develop`
+- Build configuration: script path `ci/Jenkinsfile`
+- Scan triggers: periodically, every 1 minute
+
+What was published last is kept in `$JENKINS_HOME/personal-website-published/`, outside the job, so recreating or renaming the job keeps it.
 
 The build Mac needs Java 21, `gcloud` and `firebase` (installed through nvm), both signed in.
 
