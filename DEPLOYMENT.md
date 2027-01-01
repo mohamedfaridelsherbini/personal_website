@@ -1,8 +1,6 @@
-> **Now deployed by Jenkins** (see `ci/`). The GitHub Actions workflows were removed; the steps below about them are history.
-
 # Deployment Guide
 
-Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). GitHub Actions deploys `main` after CI passes. The old DigitalOcean path is described at the end.
+Production runs on **Cloud Run** (container) behind **Firebase Hosting** (custom domain, CDN, TLS). Jenkins deploys every push to `main` once checks, tests and the build pass; see [`ci/README.md`](ci/README.md). The old DigitalOcean path is described at the end.
 
 ## Prerequisites
 
@@ -40,34 +38,24 @@ gcloud auth login
 gcloud config set project personal-website-d0cd0
 
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com
-
-# Service account GitHub Actions will deploy as
-gcloud iam service-accounts create gh-deployer --display-name "GitHub Actions Deployer"
-
-for role in roles/run.admin roles/artifactregistry.writer roles/iam.serviceAccountUser roles/firebasehosting.admin roles/cloudbuild.builds.editor roles/storage.admin; do
-  gcloud projects add-iam-policy-binding personal-website-d0cd0 \
-    --member="serviceAccount:gh-deployer@personal-website-d0cd0.iam.gserviceaccount.com" \
-    --role="$role"
-done
-
-gcloud iam service-accounts keys create gh-deployer-key.json \
-  --iam-account=gh-deployer@personal-website-d0cd0.iam.gserviceaccount.com
 ```
 
-Add the contents of `gh-deployer-key.json` as a GitHub secret named `GCP_SA_KEY` (Settings → Environments → **Deploy info**), then delete the local file — it's a live credential. Also add:
-
-- `GCP_PROJECT_ID` = `personal-website-d0cd0`
-- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_GOOGLE_EMAIL`, `SESSION_SECRET` — Google sign-in for `/admin` (see below)
+Jenkins publishes with the `gcloud` and `firebase` sign-ins available on the build Mac, so that machine needs access to the project.
 
 ### Admin sign-in with Google
 
 `/admin` is protected by Google sign-in and stays disabled (404) until all four values below are set.
 
 1. In Google Cloud Console → **APIs & Services → Credentials**, create an **OAuth client ID** (type *Web application*). Add the authorized redirect URI `https://www.mohamedfaridelsherbini.com/admin/auth/callback` (and `http://localhost:8080/admin/auth/callback` for local use).
-2. Set these as GitHub environment secrets (the deploy workflow passes them to Cloud Run):
+2. Set these on the Cloud Run service. Jenkins deploys without `--set-env-vars`, so the service keeps them between deploys:
    - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — from the OAuth client
    - `ADMIN_GOOGLE_EMAIL` — the one Google account allowed in (must be a verified Google email)
    - `SESSION_SECRET` — a random string of 16+ characters, e.g. `openssl rand -hex 32`
+
+   ```bash
+   gcloud run services update personal-website --project personal-website-d0cd0 --region europe-west3 \
+     --update-env-vars "GOOGLE_CLIENT_ID=…,GOOGLE_CLIENT_SECRET=…,ADMIN_GOOGLE_EMAIL=…,SESSION_SECRET=…"
+   ```
 3. Local run: `SITE_BASE_URL=http://localhost:8080 GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… ADMIN_GOOGLE_EMAIL=you@gmail.com SESSION_SECRET=… ./gradlew :bootstrap:run`.
 
 The session cookie is named `__session` because Firebase Hosting only forwards that cookie to Cloud Run. Sessions last 8 hours.
@@ -91,7 +79,7 @@ In the Firebase console: **Hosting → Add custom domain** → `www.mohamedfarid
 
 ### Continuous deployment
 
-`.github/workflows/deploy-cloud-run.yml` runs after `.github/workflows/ci.yml` succeeds on `main`: it authenticates as `gh-deployer` via `google-github-actions/auth`, runs `gcloud run deploy --source .` (Cloud Build builds the Dockerfile), then `firebase deploy --only hosting` to keep the rewrite current.
+The `personal-website` Jenkins job checks GitHub every minute. On `main` it runs ktlint, the tests and `shadowJar`, then `gcloud run deploy --source .` (Cloud Build builds the Dockerfile) and `firebase deploy --only hosting`, with no approval step. Pull requests and other branches are not built. The commands are in [`ci/ci.json`](ci/ci.json).
 
 ### Storage note
 
@@ -99,4 +87,4 @@ Cloud Run's filesystem is ephemeral per revision/instance. The `/admin` panel's 
 
 ## Legacy: DigitalOcean droplet
 
-The droplet path (`.deploy.sh`, `docker-compose.yml`, `.do/app.yaml`) is no longer wired into CI but is left in the repo in case you need a fallback. See git history before this migration for the old `ci.yml` deploy job and required `DEPLOY_HOST`/`DEPLOY_USER`/`DEPLOY_SSH_KEY`/`DEPLOY_PATH` secrets.
+The droplet path (`.deploy.sh`, `docker-compose.yml`, `.do/app.yaml`) is no longer wired into CI but is left in the repo in case you need a fallback. See git history for the old GitHub Actions `ci.yml` deploy job and required `DEPLOY_HOST`/`DEPLOY_USER`/`DEPLOY_SSH_KEY`/`DEPLOY_PATH` secrets.
