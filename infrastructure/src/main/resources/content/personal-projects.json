@@ -78,8 +78,8 @@
     "slug": "personal-website",
     "category": "Open source",
     "featured": true,
-    "description": "Runs on my own Kotlin backend: Ktor + Koin, Clean Architecture in 4 modules, server-rendered HTML, snapshot tests, GitHub Actions to Cloud Run.",
-    "techStack": "Kotlin • Ktor • Koin • GitHub Actions • Cloud Run",
+    "description": "Runs on my own Kotlin backend: Ktor + Koin, Clean Architecture in 4 modules, server-rendered HTML, snapshot tests, Jenkins to Cloud Run.",
+    "techStack": "Kotlin • Ktor • Koin • Jenkins • Cloud Run",
     "links": [
       {
         "label": "GitHub",

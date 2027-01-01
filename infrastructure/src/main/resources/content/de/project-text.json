@@ -44,6 +44,6 @@
   "personal-website": {
     "name": "Diese Website",
     "category": "Open Source",
-    "description": "Läuft auf meinem eigenen Kotlin-Backend: Ktor + Koin, Clean Architecture in 4 Modulen, serverseitiges HTML, Snapshot-Tests, GitHub Actions nach Cloud Run."
+    "description": "Läuft auf meinem eigenen Kotlin-Backend: Ktor + Koin, Clean Architecture in 4 Modulen, serverseitiges HTML, Snapshot-Tests, Jenkins nach Cloud Run."
   }
 }
